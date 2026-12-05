@@ -1,6 +1,6 @@
 # Getting started
 
-Build LuxEngine from source. There's no packaged editor download yet. Once the work below reaches the `dev` branch, every push to `dev` will publish a prebuilt pre-release zip for Windows and Linux on the [Releases page](https://github.com/starbounded-dev/LuxEngine/releases).
+Download a [pre-release build](#prebuilt-editor-builds) or use this guide to build the LuxEngine editor from source on Windows or Linux.
 
 !!! note "Which branch"
     These steps describe the public [`dev` branch](https://github.com/starbounded-dev/LuxEngine/tree/dev) as of November 2026. [Pull request 36](https://github.com/starbounded-dev/LuxEngine/pull/36) brought built-in audio, Soundwave acoustics and .NET 10 to that branch.
@@ -9,7 +9,7 @@ Build LuxEngine from source. There's no packaged editor download yet. Once the w
 
 ## Prerequisites
 
-You need two SDKs, plus a toolchain. Nothing else: audio is built into the engine, and the repository doesn't vendor any licensed binaries.
+Start with the requirements for your platform. The steps below are for Windows. For Linux, see [Linux prerequisites and build steps](#linux).
 
 For Windows, install:
 
@@ -71,9 +71,13 @@ Linux x64 is a supported target. CI builds it on Ubuntu 26.04, and it's develope
 
 The .NET package is `dotnet-sdk` on Arch and `dotnet-sdk-10.0` on Debian, Ubuntu and Fedora. If your release doesn't package .NET 10, or you're on openSUSE, use Microsoft's `dotnet-install` script.
 
-Then run from the repository root:
+Install Git and Git LFS, then clone and build from a terminal:
 
 ```bash
+git lfs install
+git clone --branch dev --recursive https://github.com/starbounded-dev/LuxEngine.git
+cd LuxEngine
+git lfs pull
 ./scripts/Linux-Build.sh release
 ./scripts/Linux-Run.sh release
 ```
@@ -129,7 +133,9 @@ Premake doesn't regenerate project files during a normal rebuild. After you add,
 
 ## Prebuilt editor builds
 
-The engine's CI is set up to publish a pre-release for every push to `dev`: one zip per platform (`LuxEngine-<version>-windows-x64.zip` and `LuxEngine-<version>-linux-x64.zip`) with the Release editor, its resources, the .NET host and the sample project. Versions look like `2026.1-a3f9c1d`: the release series, then the commit. `Editor --version` prints it. Only the ten newest are kept. These are alpha builds, and the API changes between them. As of November 2026 none have been published yet.
+On [GitHub Releases](https://github.com/starbounded-dev/LuxEngine/releases), open a `v2026.1` entry marked **Pre-release**. Under **Assets**, choose the `windows-x64.zip` or `linux-x64.zip` package for your platform. Each includes the editor, its resources, the .NET host, and the sample project.
+
+These are development builds, and the API can change between them. The short commit ID at the end of the version identifies the source revision. Use `Editor --version` to check which build you’re running.
 
 ## Source references
 

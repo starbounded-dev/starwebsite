@@ -60,7 +60,7 @@ export function CopyCommand({
 
   return (
     <>
-      <div className="flex items-start gap-[12px] rounded-[8px] bg-code px-[16px] py-[16px] text-code-ink inset-ring inset-ring-white/10 max-[760px]:px-[12px] max-[760px]:py-[14px]">
+      <div className="flex items-start gap-[12px] rounded-(--radius-small) bg-code px-[16px] py-[16px] text-code-ink inset-ring inset-ring-white/10 max-[760px]:px-[12px] max-[760px]:py-[14px]">
         <span
           aria-hidden="true"
           className="font-mono text-[14px] leading-[1.7] text-code-ink/50 select-none"

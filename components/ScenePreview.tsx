@@ -145,7 +145,6 @@ export function ScenePreview() {
             ref={tabList}
             className="gallery-tabs"
             aria-label="LuxEngine screenshots"
-            data-stagger="true"
           >
             {screenshots.map((screenshot) => (
               <TabsTrigger key={screenshot.src} value={screenshot.src}>

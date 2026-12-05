@@ -1,6 +1,6 @@
 # Rendering and materials
 
-LuxEngine renders with **Vulkan** through NVIDIA's [NRI](https://github.com/NVIDIA-RTX/NRI) abstraction. Only the Vulkan backend is built: there's no DirectX, Metal or OpenGL. Building needs the Vulkan 1.4 SDK, but the engine only needs a Vulkan 1.2 capable driver to run.
+LuxEngine renders with **Vulkan** through NVIDIA's [NRI](https://github.com/NVIDIA-RTX/NRI) abstraction. Vulkan is the current backend. I'm working toward **DirectX 12** support. To build the engine, use the Vulkan 1.4 SDK. To run it, use a driver that supports Vulkan 1.2 or later.
 
 ## What the renderer does
 

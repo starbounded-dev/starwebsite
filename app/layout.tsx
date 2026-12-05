@@ -20,17 +20,17 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Starbounded is an independent software company making tools for people who build games and interactive worlds. Our first product is LuxEngine, an open-source 3D game engine.";
+  "I build LuxEngine, an open-source 3D game engine and editor. See my work on the renderer, audio engine, and editor.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://starbounded.com"),
   title: {
-    default: "Starbounded — Tools for people who build worlds",
+    default: "Starbounded — My work on LuxEngine",
     template: "%s | Starbounded",
   },
   description,
   openGraph: {
-    title: "Starbounded — Tools for people who build worlds",
+    title: "Starbounded — My work on LuxEngine",
     description,
     url: "https://starbounded.com",
     siteName: "Starbounded",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Starbounded — Tools for people who build worlds",
+    title: "Starbounded — My work on LuxEngine",
     description,
   },
 };
 
 // Matches the dark default page colour (--paper).
 export const viewport: Viewport = {
-  themeColor: "#0c0c12",
+  themeColor: "#100d12",
 };
 
 export default function RootLayout({
@@ -64,12 +64,6 @@ export default function RootLayout({
 }>) {
   // Dark is the house default; a stored choice wins.
   const themeScript = `
-    try {
-      if (!sessionStorage.getItem("starbounded-entry-seen")) {
-        document.documentElement.dataset.entry = "ready";
-        sessionStorage.setItem("starbounded-entry-seen", "true");
-      }
-    } catch { /* Entry animation is optional when storage is unavailable. */ }
     try {
       const stored = localStorage.getItem("starbounded-theme");
       const theme = stored === "light" || stored === "dark" ? stored : "dark";

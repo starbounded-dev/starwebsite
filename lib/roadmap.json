@@ -3,7 +3,7 @@
     "title": "LuxEngine Project Roadmap",
     "url": "https://github.com/orgs/starbounded-dev/projects/3"
   },
-  "syncedAt": "2026-11-14T21:25:58.613Z",
+  "syncedAt": "2026-12-05T02:15:26.533Z",
   "items": [
     {
       "kind": "issue",
@@ -23,125 +23,125 @@
       "number": 37,
       "title": "2027.1 M1: Hardening pass",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/37",
-      "status": "In Progress",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 9,
-        "done": 0
+        "done": 9
       },
-      "closedAt": null
+      "closedAt": "2026-11-16T14:32:51Z"
     },
     {
       "kind": "issue",
       "number": 38,
       "title": "2027.1 M2: Skeletal animation",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/38",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "XL",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 7,
-        "done": 0
+        "done": 7
       },
-      "closedAt": null
+      "closedAt": "2026-11-18T01:40:39Z"
     },
     {
       "kind": "issue",
       "number": 39,
       "title": "2027.1 M3: Game UI",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/39",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "XL",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 7,
-        "done": 0
+        "done": 7
       },
-      "closedAt": null
+      "closedAt": "2026-11-19T04:15:41Z"
     },
     {
       "kind": "issue",
       "number": 40,
       "title": "2027.1 M4: C# API completion: physics queries, scene loading, time, maths types, entity active",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/40",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 8,
-        "done": 0
+        "done": 8
       },
-      "closedAt": null
+      "closedAt": "2026-11-18T20:35:08Z"
     },
     {
       "kind": "issue",
       "number": 41,
       "title": "2027.1 M5: Beam basics: never lose work, C# build errors inline, click an error to open the line",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/41",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 2,
-        "done": 0
+        "done": 2
       },
-      "closedAt": null
+      "closedAt": "2026-11-19T16:34:14Z"
     },
     {
       "kind": "issue",
       "number": 42,
       "title": "2027.1 M6: Export that stands alone: works from the release zip with no source tree, lean layout, no .NET install for players, game name and icon",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/42",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 8,
-        "done": 0
+        "done": 8
       },
-      "closedAt": null
+      "closedAt": "2026-11-19T16:37:00Z"
     },
     {
       "kind": "issue",
       "number": 43,
       "title": "2027.1 M7: .NET 10",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/43",
-      "status": "In Progress",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-16T14:32:56Z"
     },
     {
       "kind": "issue",
       "number": 44,
       "title": "2027.1 M8: Project format version + upgrade path",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/44",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 2,
-        "done": 0
+        "done": 2
       },
-      "closedAt": null
+      "closedAt": "2026-11-21T21:35:22Z"
     },
     {
       "kind": "issue",
@@ -180,16 +180,16 @@
       "number": 47,
       "title": "2027.1 M11: 2D as a full project type: 2D template, sprite animation, tilemaps, sorting, complete 2D physics",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/47",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "XL",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
         "total": 5,
-        "done": 0
+        "done": 5
       },
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:39Z"
     },
     {
       "kind": "issue",
@@ -202,7 +202,7 @@
       "milestone": "2027.1",
       "parent": null,
       "subIssues": {
-        "total": 2,
+        "total": 3,
         "done": 0
       },
       "closedAt": null
@@ -219,7 +219,7 @@
       "parent": null,
       "subIssues": {
         "total": 2,
-        "done": 0
+        "done": 1
       },
       "closedAt": null
     },
@@ -228,39 +228,39 @@
       "number": 50,
       "title": "R2: Shadows: cascades, spot, point, area lights",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/50",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:55Z"
     },
     {
       "kind": "issue",
       "number": 51,
       "title": "R3: Materials: Lux Standard, clearcoat/sheen/subsurface/anisotropy, instances, triplanar, node graph (46 nodes), material functions",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/51",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:44:20Z"
     },
     {
       "kind": "issue",
       "number": 52,
       "title": "R4: Foliage plan (alpha coverage, transmission, double-sided)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/52",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P1",
       "size": "M",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:44:32Z"
     },
     {
       "kind": "issue",
@@ -293,13 +293,13 @@
       "number": 55,
       "title": "R7: Fog",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/55",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P1",
       "size": "M",
       "milestone": "2027.1",
       "parent": null,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-26T06:05:41Z"
     },
     {
       "kind": "issue",
@@ -332,13 +332,13 @@
       "number": 58,
       "title": "R12: Skinned mesh passes",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/58",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": null,
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:40:52Z"
     },
     {
       "kind": "issue",
@@ -423,78 +423,78 @@
       "number": 65,
       "title": "A1: Import skeletons and clips (Assimp, glTF first)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/65",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:13Z"
     },
     {
       "kind": "issue",
       "number": 66,
       "title": "A2: Playback, blending, cross-fade, GPU skinning, root motion, compressed clips (ACL, ◐ vendored)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/66",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "XL",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:16Z"
     },
     {
       "kind": "issue",
       "number": 67,
       "title": "A3: Animation graph: state machine with parameters and transitions",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/67",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:18Z"
     },
     {
       "kind": "issue",
       "number": 68,
       "title": "A4: Animation events to C# and to audio (footsteps on the frame)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/68",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:20Z"
     },
     {
       "kind": "issue",
       "number": 69,
       "title": "A5: C# API: play, cross-fade, set parameter, read bone transform, attach entity to bone",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/69",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:23Z"
     },
     {
       "kind": "issue",
       "number": 70,
       "title": "P1: Jolt: bodies, box/sphere/capsule/mesh/compound colliders, layers, `CharacterVirtual`, fixed step, contact and trigger events",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/70",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:44:47Z"
     },
     {
       "kind": "issue",
@@ -514,13 +514,13 @@
       "number": 72,
       "title": "P3: Queries from C#: raycast, shape cast, overlap, with layer masks",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/72",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T05:38:38Z"
     },
     {
       "kind": "issue",
@@ -540,26 +540,26 @@
       "number": 74,
       "title": "P6: Box2D: box and circle only, steps per frame",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/74",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 47,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:35Z"
     },
     {
       "kind": "issue",
       "number": 75,
       "title": "AU1: Sounds, banks, mixer, Soundwave acoustics, zones, music director, dialogue, accessibility, budgets",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/75",
-      "status": "In Progress",
+      "status": "Done",
       "priority": "P0",
       "size": null,
       "milestone": "2027.1",
       "parent": null,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-17T23:38:58Z"
     },
     {
       "kind": "issue",
@@ -592,52 +592,52 @@
       "number": 78,
       "title": "S1: Entities, hierarchy, folders, prefabs, variants, structural sync",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/78",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:44:53Z"
     },
     {
       "kind": "issue",
       "number": 79,
       "title": "S2: Scene loading from scripts: load, unload, additive, entities that survive a load",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/79",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T06:04:09Z"
     },
     {
       "kind": "issue",
       "number": 80,
       "title": "S3: `Entity.Active` and component `Enabled` in C# (backlog 5.2)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/80",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T05:22:35Z"
     },
     {
       "kind": "issue",
       "number": 81,
       "title": "S4: Find by name, tag, component; user tags",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/81",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T05:29:59Z"
     },
     {
       "kind": "issue",
@@ -709,104 +709,104 @@
       "number": 87,
       "title": "AS5: Async loading (backlog 4.8 fix)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/87",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:45:05Z"
     },
     {
       "kind": "issue",
       "number": 88,
       "title": "AS6: Lean exported layout, one data folder, pack obfuscation (backlog 4.15)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/88",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:34Z"
     },
     {
       "kind": "issue",
       "number": 89,
       "title": "SC1: Hot reload, inspector attributes, `OnFixedUpdate`, collision and trigger callbacks, `Gizmos`, prefab spawn, generated API reference",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/89",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:45:17Z"
     },
     {
       "kind": "issue",
       "number": 90,
       "title": "SC2: Basic types: `Quaternion`, `Mathf`, `Time` (delta, scale, unscaled), `Random`, `Color`",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/90",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T05:16:17Z"
     },
     {
       "kind": "issue",
       "number": 91,
       "title": "SC4: Components reachable from C#: lights, mesh and material parameters, music director, portals",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/91",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T05:48:12Z"
     },
     {
       "kind": "issue",
       "number": 92,
       "title": "SC5: Timers and coroutines",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/92",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P1",
       "size": "S",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T06:11:53Z"
     },
     {
       "kind": "issue",
       "number": 93,
       "title": "SC6: Application events: focus, pause, quit, window resize",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/93",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 40,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T06:21:53Z"
     },
     {
       "kind": "issue",
       "number": 94,
       "title": "SC7: Exceptions shown in the console with a stack trace; a click opens Beam on the line",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/94",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 41,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T06:06:18Z"
     },
     {
       "kind": "issue",
@@ -839,130 +839,130 @@
       "number": 97,
       "title": "U1: Retained UI on `Renderer2D` + MSDF text: canvas, anchors, stack/grid layout, resolution scaling",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/97",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "XL",
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T01:01:43Z"
     },
     {
       "kind": "issue",
       "number": 98,
       "title": "U2: Widgets: image (9-slice), text, button, toggle, slider, progress bar, text input, scroll list",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/98",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": null,
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T01:31:36Z"
     },
     {
       "kind": "issue",
       "number": 99,
       "title": "U3: Keyboard and gamepad focus navigation",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/99",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": null,
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T01:39:34Z"
     },
     {
       "kind": "issue",
       "number": 100,
       "title": "U4: Captions and subtitles drawn by it",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/100",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T02:24:24Z"
     },
     {
       "kind": "issue",
       "number": 101,
       "title": "U5: UI editing inside the Game View",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/101",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T02:44:25Z"
     },
     {
       "kind": "issue",
       "number": 102,
       "title": "U6: C# API: find widget, set text, callbacks",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/102",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T01:59:20Z"
     },
     {
       "kind": "issue",
       "number": 103,
       "title": "D2: Sprite sheets (slicing, atlas packing at export) and sprite animation clips",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/103",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 47,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:32Z"
     },
     {
       "kind": "issue",
       "number": 104,
       "title": "D3: Tilemaps: tile sets, layers, a tile painting tool, collision from tiles",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/104",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 47,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:37Z"
     },
     {
       "kind": "issue",
       "number": 105,
       "title": "D4: Draw order: sorting layers and order-in-layer; pixel-perfect camera option",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/105",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 47,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:29Z"
     },
     {
       "kind": "issue",
       "number": 106,
       "title": "D5: 2D project type: a template that starts with an orthographic camera, 2D physics and a 2D editor view (XY plane, 2D gizmos, pixel snapping)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/106",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 47,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T20:20:27Z"
     },
     {
       "kind": "issue",
@@ -974,7 +974,10 @@
       "size": "XL",
       "milestone": "2027.1",
       "parent": 49,
-      "subIssues": null,
+      "subIssues": {
+        "total": 5,
+        "done": 4
+      },
       "closedAt": null
     },
     {
@@ -1060,13 +1063,13 @@
       "number": 114,
       "title": "E1: Shell: docking, workspaces, named layouts, panel memory, command palette, theme, Help panel and manual, undo history",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/114",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:45:25Z"
     },
     {
       "kind": "issue",
@@ -1099,65 +1102,65 @@
       "number": 117,
       "title": "E5: Material Editor and node canvas",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/117",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 37,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:45:11Z"
     },
     {
       "kind": "issue",
       "number": 118,
       "title": "E7: Beam code editor",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/118",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 41,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T06:06:16Z"
     },
     {
       "kind": "issue",
       "number": 119,
       "title": "E8: Animation tools: clip preview, skeleton view, state-machine graph (reuse the node canvas)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/119",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 38,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T01:43:26Z"
     },
     {
       "kind": "issue",
       "number": 120,
       "title": "E9: UI editor in the Game View",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/120",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 39,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T02:44:26Z"
     },
     {
       "kind": "issue",
       "number": 121,
       "title": "E10: Particle editor",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/121",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P1",
       "size": "M",
       "milestone": "2027.1",
       "parent": 49,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T18:16:01Z"
     },
     {
       "kind": "issue",
@@ -1190,13 +1193,13 @@
       "number": 124,
       "title": "E13: Export window: preflight, target folder; game name, icon, version, start scene, \"Export and Run\"",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/124",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:37Z"
     },
     {
       "kind": "issue",
@@ -1333,52 +1336,52 @@
       "number": 135,
       "title": "E30: Dist Editor with a stamped shader pack",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/135",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:37Z"
     },
     {
       "kind": "issue",
       "number": 136,
       "title": "RT2: Export from the release zip",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/136",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:38Z"
     },
     {
       "kind": "issue",
       "number": 137,
       "title": "RT3: No .NET install for players",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/137",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:39Z"
     },
     {
       "kind": "issue",
       "number": 138,
       "title": "RT4: Lean layout: executable + one data folder (AS6)",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/138",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "L",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:39Z"
     },
     {
       "kind": "issue",
@@ -1398,13 +1401,13 @@
       "number": 140,
       "title": "RT6: Branding: executable name, icon, window title, version info, optional splash",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/140",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:42Z"
     },
     {
       "kind": "issue",
@@ -1437,13 +1440,13 @@
       "number": 143,
       "title": "RT9: Dist contains no editor code, Tracy, Aftermath or debug console",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/143",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "S",
       "milestone": "2027.1",
       "parent": 42,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-18T23:48:42Z"
     },
     {
       "kind": "issue",
@@ -1476,13 +1479,13 @@
       "number": 146,
       "title": "L2: Engine version written into `.luxproj`; opening an older project offers an upgrade with a backup; opening a newer one refuses clearly",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/146",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 44,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T21:30:41Z"
     },
     {
       "kind": "issue",
@@ -1515,13 +1518,13 @@
       "number": 149,
       "title": "X3: Format versions on project, scene, prefab, material, sound files, with upgrade tests against saved old projects",
       "url": "https://github.com/starbounded-dev/LuxEngine/issues/149",
-      "status": "Todo",
+      "status": "Done",
       "priority": "P0",
       "size": "M",
       "milestone": "2027.1",
       "parent": 44,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-19T19:46:42Z"
     },
     {
       "kind": "issue",
@@ -1624,34 +1627,732 @@
       "size": "L",
       "milestone": "2027.1",
       "parent": 46,
+      "subIssues": {
+        "total": 6,
+        "done": 5
+      },
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 164,
+      "title": "2027.2: Skeletal animation production readiness",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/164",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": null,
+      "subIssues": {
+        "total": 8,
+        "done": 0
+      },
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 165,
+      "title": "A6: Blend spaces and layered animation",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/165",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 164,
       "subIssues": null,
       "closedAt": null
     },
     {
-      "kind": "pr",
-      "number": 17,
-      "title": "feature: full implementation of Audio Engine",
-      "url": "https://github.com/starbounded-dev/LuxEngine/pull/17",
+      "kind": "issue",
+      "number": 166,
+      "title": "A9: Inverse kinematics for character rigs",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/166",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 167,
+      "title": "A8: Cutscene and camera sequencer",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/167",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 168,
+      "title": "A10: Skeleton and animation retargeting",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/168",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 169,
+      "title": "A11: Skeletal clip timeline and keyframe authoring",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/169",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 170,
+      "title": "A12: Verify animation scripting in a real C# game",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/170",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 171,
+      "title": "A14: Profile animation at representative gameplay load",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/171",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 172,
+      "title": "A13: Verify animation on native Linux and across GPU vendors",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/172",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 164,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 177,
+      "title": "2027.2: 2D production readiness",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/177",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": null,
+      "subIssues": {
+        "total": 14,
+        "done": 0
+      },
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 178,
+      "title": "D6: Tilemap authoring: auto-tiling rules, brushes and stamps, flipped tiles, animated tiles",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/178",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 179,
+      "title": "D7: Large tilemaps: chunked rendering and incremental collision updates",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/179",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 180,
+      "title": "D8: Isometric and hex tilemaps",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/180",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 181,
+      "title": "D9: 2D camera rig: follow, dead zone, bounds, zoom and shake; parallax backgrounds",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/181",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 182,
+      "title": "D10: Sprite renderer extras: flip, 9-slice and tiled sprites, blend modes, custom materials, Y-sort, outline colliders",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/182",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 183,
+      "title": "D11: 2D lighting: lights, normal-mapped sprites and shadows",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/183",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 184,
+      "title": "D12: Sprite animation state graph: parameters, transitions and animation events",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/184",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 185,
+      "title": "D13: 2D import: auto-slice, pixel-art texture presets, Aseprite, Tiled and LDtk, atlas packing at export",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/185",
+      "status": "Todo",
+      "priority": null,
+      "size": "XL",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 186,
+      "title": "D14: Scene View 2D tools: rect tool, sprite handles, custom grid and snapping, overlap selection",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/186",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 187,
+      "title": "P7: 2D physics layers, collision matrix and query masks",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/187",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 188,
+      "title": "P8: One-way platforms, effectors and composite colliders",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/188",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 189,
+      "title": "P9: Remaining 2D joints: wheel, pulley, gear, rope, friction and mouse; motors, limits and break force",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/189",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 190,
+      "title": "P10: 2D character controller and render interpolation",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/190",
+      "status": "Todo",
+      "priority": null,
+      "size": "L",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 191,
+      "title": "D15: Verify and profile 2D: load, Linux and GPU vendors",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/191",
+      "status": "Todo",
+      "priority": null,
+      "size": "M",
+      "milestone": "2027.2",
+      "parent": 177,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 196,
+      "title": "G1a: Particle component, CPU simulation, 2D drawing",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/196",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 107,
+      "subIssues": null,
+      "closedAt": "2026-11-19T17:05:35Z"
+    },
+    {
+      "kind": "issue",
+      "number": 197,
+      "title": "G1b: Full emitter model: curves, gradient, sub-UV, bursts, shapes, sorting layers",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/197",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 107,
+      "subIssues": null,
+      "closedAt": "2026-11-19T17:05:34Z"
+    },
+    {
+      "kind": "issue",
+      "number": 198,
+      "title": "G1c: 3D particle pass: soft particles, instanced draw, HDR",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/198",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 107,
+      "subIssues": null,
+      "closedAt": "2026-11-19T17:37:28Z"
+    },
+    {
+      "kind": "issue",
+      "number": 199,
+      "title": "G1d: Particle C# API",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/199",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 107,
+      "subIssues": null,
+      "closedAt": "2026-11-19T17:53:52Z"
+    },
+    {
+      "kind": "issue",
+      "number": 200,
+      "title": "G1e: Particles in exports, Linux, and a sample scene",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/200",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 107,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 202,
+      "title": "C2b: Linux feature-by-feature test pass (manual, every shipped feature)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/202",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 48,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 204,
+      "title": "S1: Release zip ships Samples/ and not the engine test bed",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/204",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": "2026-11-20T00:47:41Z"
+    },
+    {
+      "kind": "issue",
+      "number": 205,
+      "title": "S2: Coin Run, a small 3D sample game",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/205",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": "2026-11-20T00:47:43Z"
+    },
+    {
+      "kind": "issue",
+      "number": 206,
+      "title": "S3: Pixel Hop, a small 2D sample game",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/206",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": "2026-11-20T00:47:43Z"
+    },
+    {
+      "kind": "issue",
+      "number": 207,
+      "title": "S4: Sample acceptance test on the staged zip layout, Windows and Linux",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/207",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 209,
+      "title": "E: 2D viewport option with a tile grid (cell lines for tilemaps)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/209",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": "2026-11-21T21:34:34Z"
+    },
+    {
+      "kind": "issue",
+      "number": 210,
+      "title": "R: occlusion is bugged (seen in the Coin Run 3D sample)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/210",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": "2027.1",
+      "parent": 157,
+      "subIssues": null,
+      "closedAt": "2026-11-21T21:34:31Z"
+    },
+    {
+      "kind": "issue",
+      "number": 212,
+      "title": "GI0: Ray-query spike (acceleration structures through the RHI)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/212",
       "status": "Done",
       "priority": null,
       "size": null,
       "milestone": null,
       "parent": null,
       "subIssues": null,
-      "closedAt": "2025-05-25T22:40:00Z"
+      "closedAt": "2026-11-23T18:26:18Z"
     },
     {
-      "kind": "draft",
-      "number": null,
-      "title": "feature: make a runtime",
-      "url": null,
+      "kind": "issue",
+      "number": 213,
+      "title": "GI1: Scene acceleration structures + editor path tracer",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/213",
       "status": "Done",
       "priority": null,
       "size": null,
       "milestone": null,
       "parent": null,
       "subIssues": null,
+      "closedAt": "2026-11-23T18:26:20Z"
+    },
+    {
+      "kind": "issue",
+      "number": 214,
+      "title": "GI2: Diff views (Diff Lightmap, Diff Realtime GI)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/214",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T18:26:25Z"
+    },
+    {
+      "kind": "issue",
+      "number": 215,
+      "title": "GI3: Baked lightmaps",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/215",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T18:26:26Z"
+    },
+    {
+      "kind": "issue",
+      "number": 216,
+      "title": "GI4: Realtime GI (probe volume, RT-only)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/216",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T18:26:29Z"
+    },
+    {
+      "kind": "issue",
+      "number": 217,
+      "title": "GI5: Ray-traced GI (per-pixel, denoised)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/217",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T18:26:32Z"
+    },
+    {
+      "kind": "issue",
+      "number": 218,
+      "title": "GI-S: Path Tracing settings section in the Scene Renderer panel + GI sample scene",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/218",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-26T06:46:37Z"
+    },
+    {
+      "kind": "issue",
+      "number": 219,
+      "title": "GI: Path tracer, lightmaps, realtime GI and RTGI (parent)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/219",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-26T06:46:43Z"
+    },
+    {
+      "kind": "issue",
+      "number": 221,
+      "title": "GIL1: path tracer and GI sample material textures",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/221",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T21:47:08Z"
+    },
+    {
+      "kind": "issue",
+      "number": 222,
+      "title": "GIL2: path tracer and GI use the scene environment (sky) instead of a constant colour",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/222",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T21:47:11Z"
+    },
+    {
+      "kind": "issue",
+      "number": 223,
+      "title": "GIL3: all area light shapes in the path tracer (disk, sphere, tube)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/223",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T21:47:14Z"
+    },
+    {
+      "kind": "issue",
+      "number": 224,
+      "title": "GIL4: skinned meshes in the ray-traced scene",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/224",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T21:47:18Z"
+    },
+    {
+      "kind": "issue",
+      "number": 225,
+      "title": "GIL5: probe GI visibility (leak reduction)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/225",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
       "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 226,
+      "title": "GIL6: lightmaps in runtime exports",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/226",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 227,
+      "title": "GIL7: lightmap UV overlap detection and an unwrapper (xatlas)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/227",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-26T04:14:20Z"
+    },
+    {
+      "kind": "issue",
+      "number": 228,
+      "title": "GIL8: validation-layer and Dist builds of the ray-traced paths",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/228",
+      "status": "In Progress",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "issue",
+      "number": 229,
+      "title": "GIL9: error metric in linear HDR",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/229",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-23T21:47:33Z"
+    },
+    {
+      "kind": "issue",
+      "number": 230,
+      "title": "Texture library browser: search, preview and drag-and-drop free CC0 textures (Poly Haven, ambientCG)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/230",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-26T06:11:52Z"
+    },
+    {
+      "kind": "issue",
+      "number": 231,
+      "title": "GI: hardware ray tracing tuning (RT cores) and optional denoisers (NRD, DLSS Ray Reconstruction)",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/231",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2026-11-26T07:51:14Z"
     },
     {
       "kind": "pr",
@@ -1707,6 +2408,45 @@
     },
     {
       "kind": "pr",
+      "number": 15,
+      "title": "feature: text rendering",
+      "url": "https://github.com/starbounded-dev/LuxEngine/pull/15",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2025-05-05T21:44:56Z"
+    },
+    {
+      "kind": "pr",
+      "number": 17,
+      "title": "feature: full implementation of Audio Engine",
+      "url": "https://github.com/starbounded-dev/LuxEngine/pull/17",
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": "2025-05-25T22:40:00Z"
+    },
+    {
+      "kind": "draft",
+      "number": null,
+      "title": "feature: make a runtime",
+      "url": null,
+      "status": "Done",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": null
+    },
+    {
+      "kind": "pr",
       "number": 16,
       "title": "feature: asset manager",
       "url": "https://github.com/starbounded-dev/LuxEngine/pull/16",
@@ -1730,19 +2470,6 @@
       "parent": null,
       "subIssues": null,
       "closedAt": null
-    },
-    {
-      "kind": "pr",
-      "number": 15,
-      "title": "feature: text rendering",
-      "url": "https://github.com/starbounded-dev/LuxEngine/pull/15",
-      "status": "Done",
-      "priority": null,
-      "size": null,
-      "milestone": null,
-      "parent": null,
-      "subIssues": null,
-      "closedAt": "2025-05-05T21:44:56Z"
     },
     {
       "kind": "draft",
@@ -1929,15 +2656,15 @@
     {
       "kind": "pr",
       "number": 36,
-      "title": "LuckyEngine merge: robustness, placements, meshoptimizer LODs, offline Help",
+      "title": "Built-in audio, material system, editor remaster, hardening pass and standalone exports (LuckyEngine merge and since)",
       "url": "https://github.com/starbounded-dev/LuxEngine/pull/36",
-      "status": "In Progress",
+      "status": "Done",
       "priority": null,
       "size": null,
       "milestone": null,
       "parent": null,
       "subIssues": null,
-      "closedAt": null
+      "closedAt": "2026-11-16T02:59:35Z"
     }
   ]
 }
