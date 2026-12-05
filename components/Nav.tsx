@@ -5,13 +5,13 @@ import { GitHubMark } from "./Icons";
 import { MobileNav } from "./MobileNav";
 import {
   githubOrgUrl,
-  luxRepoUrl,
+  luxSourceUrl,
   navigationLinks,
   type NavigationLink,
 } from "@/lib/navigation";
 
 export function Nav({ engine = false }: { engine?: boolean }) {
-  const sourceUrl = engine ? luxRepoUrl : githubOrgUrl;
+  const sourceUrl = engine ? luxSourceUrl : githubOrgUrl;
   return (
     <>
       <a className="skip-link" href="#main-content">

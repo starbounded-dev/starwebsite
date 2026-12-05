@@ -1,6 +1,6 @@
 # LuxEngine docs
 
-I wrote LuxEngine, my open-source 3D game engine and editor for Windows and Linux, in C++23. I use Vulkan for rendering. DirectX 12 is coming. Start here to build the editor and learn how the engine works.
+I wrote LuxEngine, my open-source 3D game engine and editor for Windows and Linux, in C++20. It renders with Vulkan today, and DirectX 12 is planned. Start here to build the editor and learn how the engine works.
 
 The repository's default `master` branch still holds the older StarEngine project; ignore it.
 
