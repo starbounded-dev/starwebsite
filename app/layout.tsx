@@ -20,7 +20,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "I build LuxEngine, an open-source 3D game engine and editor. See my work on the renderer, audio engine, and editor.";
+  "I built LuxEngine, my own open-source 3D game engine and editor, in C++20. It renders with Vulkan today, and DirectX 12 is planned.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://starbounded.com"),
