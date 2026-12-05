@@ -40,7 +40,7 @@ const renderer: Detail[] = [
   },
   {
     term: "Render graph",
-    detail: "Passes for a feature I turn off are skipped, so they cost nothing.",
+    detail: "Passes for a feature I turn off are skipped, and scratch resources are reused between passes.",
   },
 ];
 
@@ -201,7 +201,7 @@ const testScenes = [
   {
     src: "/images/lux-low-sun.webp",
     alt: "Pillars and a glowing sphere casting long shadows across a pale floor",
-    caption: "LowSun. Long shadows from pillars, to check the sun’s shadow cascades.",
+    caption: "LowSun. Long shadows from pillars stretch across the floor toward the camera.",
   },
   {
     src: "/images/lux-material-showcase.webp",
