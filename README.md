@@ -1,6 +1,6 @@
 # Starbounded
 
-The Starbounded website, built in Next.js. Starbounded is presented as a product company: a house brand in night ink and starlight yellow, with each product carrying its own colour. LuxEngine, the first product, keeps its violet and its existing logo. [docs/DESIGN.md](docs/DESIGN.md) describes the identity.
+My portfolio for LuxEngine, built in Next.js. [docs/DESIGN.md](docs/DESIGN.md) describes the visual identity.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ python -m venv .venv-docs
 npm run dev
 ```
 
-Open http://localhost:3000. The company home page is at `/`, the LuxEngine product page is at `/lux`, and documentation is at `/docs/`.
+Open http://localhost:3000. The portfolio is at `/`, the LuxEngine project is at `/lux`, and documentation is at `/docs/`.
 
 On macOS or Linux, use `.venv-docs/bin/python` when installing the Python requirements.
 
@@ -30,12 +30,11 @@ In Windows environments where Turbopack cannot create worker processes, use `npm
 
 ## Features
 
-- Responsive company and product pages, including mobile navigation.
-- A data-driven product list (`lib/products.ts`) with a per-product accent colour set by `data-product`.
+- Responsive portfolio and project pages, including mobile navigation.
 - Persistent dark and light themes, with a dark default.
 - The LuxEngine roadmap, rendered from the org project board, and keyboard-accessible setup tabs.
 - Copyable setup commands with a selection fallback when clipboard access is unavailable.
-- Three real LuxEngine screenshots with keyboard-accessible view selection and a full-size viewer supporting Escape to close.
+- Real LuxEngine screenshots with keyboard-accessible view selection and a full-size viewer supporting Escape to close.
 - Locally optimized screenshots; no analytics or added external runtime services.
 - MkDocs documentation with search, a light/dark theme, and guides for the public LuxEngine `dev` branch.
 
@@ -47,7 +46,7 @@ The pages, shared header/footer, and roadmap content remain Server Components. C
 
 Tailwind v4 maps the light/dark color and font variables to utilities. Base styles and the identity-specific CSS use cascade layers so utility overrides work predictably. The house tokens and the product accent groups are at the top of `app/globals.css`.
 
-`InteractionProvider` loads Motion's layout features in a separate chunk and respects the operating system's reduced-motion setting. Shared tab indicators move between selected controls; panels, disclosures, and overlays use short CSS transitions. The home page entrance runs once per tab session and keeps the content available without JavaScript. No route transition delays navigation.
+`InteractionProvider` loads Motion's layout features in a separate chunk and respects the operating system's reduced-motion setting. Shared tab indicators move between selected controls. Panels, disclosures, and overlays use short CSS transitions.
 
 `npm test` runs DOM interaction tests for keyboard navigation, independent component instances, clipboard success/failure and late completion, dialog focus, mobile dismissal, and theme synchronization. These tests do not measure rendered layout or animation frame rate.
 

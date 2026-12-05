@@ -1,53 +1,204 @@
-:root {
-  --md-primary-fg-color: #271e38;
-  --md-primary-fg-color--light: #6e43ba;
-  --md-primary-fg-color--dark: #1c1628;
-  --md-accent-fg-color: #7040bd;
-  --md-text-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --md-code-font: ui-monospace, "Cascadia Code", Consolas, monospace;
+[data-md-color-scheme] {
+  --md-primary-bg-color: var(--docs-ink);
+  --md-primary-bg-color--light: var(--docs-muted);
+  --md-primary-fg-color: var(--docs-container);
+  --md-primary-fg-color--light: var(--docs-raised);
+  --md-primary-fg-color--dark: var(--docs-container);
+  --md-accent-fg-color: var(--docs-accent);
+  --md-accent-bg-color: var(--docs-accent-ink);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--docs-accent) 12%, transparent);
+  --md-default-bg-color: var(--docs-paper);
+  --md-default-fg-color: var(--docs-ink);
+  --md-default-fg-color--light: var(--docs-muted);
+  --md-default-fg-color--lighter: var(--docs-outline);
+  --md-default-fg-color--lightest: var(--docs-divider);
+  --md-typeset-a-color: var(--docs-accent);
+  --md-code-bg-color: var(--docs-container);
+  --md-code-fg-color: var(--docs-ink);
+  --md-footer-bg-color: var(--docs-container);
+  --md-footer-bg-color--dark: var(--docs-raised);
+  --md-footer-fg-color: var(--docs-ink);
+  --md-footer-fg-color--light: var(--docs-muted);
+  --md-footer-fg-color--lighter: var(--docs-muted);
+  --docs-shape-small: .4rem;
+  --docs-shape-panel: .8rem;
+  --docs-shape-full: 999px;
+  --docs-body: .8rem;
+  --docs-title: 1.1rem;
+  --docs-headline: 1.4rem;
+  --docs-display: clamp(1.6rem, 4vw, 2.25rem);
+  --docs-body-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --docs-code-font: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
+/* The shared LuxEngine violet seed, through Material Tonal Spot. */
 [data-md-color-scheme="default"] {
-  --md-default-bg-color: #f5f4f9;
-  --md-default-fg-color: #272333;
-  --md-typeset-a-color: #7040bd;
-  --md-code-bg-color: #eae7f1;
+  --docs-paper: #fef7ff;
+  --docs-container: #f3ecf4;
+  --docs-raised: #ede6ee;
+  --docs-ink: #1d1a20;
+  --docs-muted: #4a454e;
+  --docs-accent: #6a548c;
+  --docs-accent-ink: #fff;
+  --docs-selection: #ecdcff;
+  --docs-selection-ink: #523c73;
+  --docs-divider: #cbc4cf;
+  --docs-outline: #7b757f;
 }
 
-/* Same night palette as app/globals.css, with LuxEngine violet as the accent. */
 [data-md-color-scheme="slate"] {
   --md-hue: 285;
-  --md-default-bg-color: oklch(0.158 0.012 285);
-  --md-default-fg-color: oklch(0.96 0.008 95);
-  --md-default-fg-color--light: oklch(0.74 0.016 285);
-  --md-default-fg-color--lighter: oklch(0.74 0.016 285 / 0.6);
-  --md-default-fg-color--lightest: oklch(0.96 0.008 95 / 0.1);
-  --md-code-bg-color: oklch(0.125 0.012 285);
-  --md-code-fg-color: oklch(0.96 0.008 95);
-  --md-typeset-a-color: oklch(0.8 0.12 297);
-  --md-accent-fg-color: oklch(0.86 0.1 297);
-  --md-primary-fg-color: oklch(0.176 0.013 285);
-  --md-footer-bg-color: oklch(0.176 0.013 285);
+  --docs-paper: #100d12;
+  --docs-container: #211e24;
+  --docs-raised: #2c292f;
+  --docs-ink: #e7e0e8;
+  --docs-muted: #cbc4cf;
+  --docs-accent: #d6bbfc;
+  --docs-accent-ink: #3a255b;
+  --docs-selection: #523c73;
+  --docs-selection-ink: #ecdcff;
+  --docs-divider: #4a454e;
+  --docs-outline: #958e99;
 }
-[data-md-color-scheme="slate"] .md-footer { background: oklch(0.176 0.013 285); }
 
-.md-header { box-shadow: none; border-bottom: 1px solid #ffffff18; }
-.md-header__button.md-logo img { width: 1.65rem; height: 1.65rem; border-radius: .35rem; }
-.md-header__topic { font-weight: 650; letter-spacing: -.025em; }
-.md-main__inner { margin-top: 1.8rem; }
-.md-typeset { font-size: .82rem; line-height: 1.75; }
-.md-typeset h1 { color: var(--md-default-fg-color); font-weight: 700; letter-spacing: -.045em; line-height: 1.13; }
-.md-typeset h2 { font-weight: 650; letter-spacing: -.025em; }
-.md-typeset a { text-underline-offset: .18em; }
-.md-typeset img { border-radius: .6rem; }
-.docs-eyebrow { color: var(--md-typeset-a-color); font-family: var(--md-code-font); font-size: .62rem; letter-spacing: .13em; margin: .6rem 0 1rem; }
-.md-typeset .grid.cards > ul > li { border-radius: .65rem; padding: 1.1rem; border-color: #8e7aaa30; box-shadow: none; }
-.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-typeset-a-color); box-shadow: none; }
-.md-typeset .grid.cards p:last-child { margin-bottom: 0; }
-.md-typeset code { border-radius: .2rem; }
-.md-footer { background: #271e38; }
+body {
+  font-family: var(--docs-body-font);
+}
+
+code, kbd, pre {
+  font-family: var(--docs-code-font);
+}
+
+.md-header {
+  background: var(--docs-container);
+  border-bottom: 1px solid var(--docs-divider);
+  box-shadow: none;
+}
+
+.md-header__button.md-logo img {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: var(--docs-shape-small);
+}
+
+.md-header__topic {
+  font-weight: 600;
+}
+
+.md-search__form {
+  border-radius: var(--docs-shape-full);
+  background: var(--docs-raised);
+}
+
+.md-search__input::placeholder {
+  color: var(--docs-muted);
+}
+
+.md-main__inner {
+  margin-top: 1.6rem;
+}
+
+.md-typeset {
+  font-size: var(--docs-body);
+  line-height: 1.65;
+}
+
+.md-typeset h1 {
+  color: var(--docs-ink);
+  font-size: var(--docs-display);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.md-typeset h2 {
+  font-size: var(--docs-headline);
+  font-weight: 600;
+}
+
+.md-typeset h3 {
+  font-size: var(--docs-title);
+  font-weight: 600;
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.md-typeset a.headerlink {
+  text-decoration: none;
+}
+
+.md-typeset img,
+.md-typeset .admonition,
+.md-typeset .grid.cards > ul > li {
+  border-radius: var(--docs-shape-panel);
+}
+
+.md-typeset .admonition.note {
+  border-color: var(--docs-accent);
+  box-shadow: none;
+}
+
+.md-typeset .note > .admonition-title {
+  background: var(--docs-selection);
+  color: var(--docs-selection-ink);
+}
+
+.md-typeset .note > .admonition-title::before {
+  background: var(--docs-selection-ink);
+}
+
+.md-typeset .grid.cards > ul > li {
+  background: var(--docs-container);
+  border-color: transparent;
+  padding: 1rem;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ul > li:focus-within {
+  border-color: var(--docs-accent);
+  box-shadow: none;
+}
+
+.md-typeset .grid.cards p:last-child {
+  margin-bottom: 0;
+}
+
+.md-nav__link--active {
+  background: var(--docs-selection);
+  color: var(--docs-selection-ink);
+  border-radius: var(--docs-shape-small);
+  padding-inline: .35rem;
+}
+
+.md-typeset code {
+  border-radius: .2rem;
+}
+
+.md-typeset pre > code {
+  border-radius: var(--docs-shape-small);
+}
+
+a:focus-visible,
+button:focus-visible,
+label[tabindex]:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}
 
 @media (max-width: 44.98em) {
-  .md-typeset h1 { font-size: 2rem; }
-  .md-main__inner { margin-top: .8rem; }
+  .md-main__inner {
+    margin-top: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
 }

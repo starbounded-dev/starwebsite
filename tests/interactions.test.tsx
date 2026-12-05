@@ -252,7 +252,7 @@ test("mobile navigation dismisses with Escape, outside click, and desktop breakp
   await user.click(trigger);
   assert.ok(screen.getByRole("navigation", { name: "Mobile navigation" }));
   await waitFor(() =>
-    assert.equal(document.activeElement?.textContent, "Products"),
+    assert.equal(document.activeElement?.textContent, "Work"),
   );
   await user.keyboard("{Escape}");
   await waitFor(() =>
