@@ -1,11 +1,11 @@
 # LuxEngine docs
 
-LuxEngine is a 3D game engine and editor from Starbounded, written in C++20 on Vulkan for Windows and Linux. These guides get you from a clean machine to a running editor, then explain what each part of the engine does and what it doesn't do yet.
+I wrote LuxEngine, my open-source 3D game engine and editor for Windows and Linux, in C++23. I use Vulkan for rendering. DirectX 12 is coming. Start here to build the editor and learn how the engine works.
 
 The repository's default `master` branch still holds the older StarEngine project; ignore it.
 
 !!! note "Before you start"
-    You need the Vulkan SDK and .NET 10, and that's all: audio is built in. The newest work, which these guides describe, is on `feature/lucky-merge` until [pull request 36](https://github.com/starbounded-dev/LuxEngine/pull/36) merges into `dev`. [Getting started](getting-started.md) explains which branch to clone.
+    These guides follow the public `dev` branch. [Getting started](getting-started.md) lists what to install and how to build on Windows or Linux.
 
 <div class="grid cards" markdown>
 

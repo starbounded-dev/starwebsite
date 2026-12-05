@@ -31,7 +31,7 @@ const steps = [
     id: "build",
     title: "Build the editor",
     description:
-      "In a Visual Studio Developer terminal, build Release, then set Editor as the startup project and run it. /restore is needed for the C# projects.",
+      "In a Visual Studio Developer terminal, build Release, then set Editor as the startup project and run it. For Visual Studio 2026, replace Lux.sln below with Lux.slnx. /restore is needed for the C# projects.",
     command:
       'MSBuild Lux.sln /restore /m /p:Configuration=Release /p:Platform="Mixed Platforms"',
   },
@@ -45,7 +45,7 @@ export function SetupGuide() {
       <Tabs
         value={active}
         onValueChange={setActive}
-        className="min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface"
+      className="min-w-0 overflow-hidden rounded-(--radius-panel) border border-line bg-surface"
       >
         <TabsList
           aria-label="Installation steps"
@@ -55,7 +55,7 @@ export function SetupGuide() {
             <TabsTrigger
               key={step.id}
               value={step.id}
-              className="border-0 border-r border-line px-[16px] py-[16px] text-left text-[14px] leading-[1.35] text-muted last:border-r-0 hover:text-ink focus-visible:outline-offset-[-4px] data-[state=active]:text-ink max-[760px]:px-[12px] max-[760px]:py-[14px] max-[760px]:text-[13px]"
+              className="border-0 border-r border-line px-4 py-4 text-left text-sm leading-snug text-muted last:border-r-0 hover:text-ink focus-visible:outline-offset-[-4px] data-[state=active]:text-on-tint max-[760px]:px-2 max-[760px]:py-3"
             >
               {active === step.id ? (
                 <TabHighlight
@@ -63,7 +63,7 @@ export function SetupGuide() {
                   className="after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[2px] after:bg-accent"
                 />
               ) : null}
-              <span className="mb-[6px] block text-accent">
+              <span className="mb-1 block font-semibold">
                 Step {index + 1}
               </span>
               {step.title}
@@ -77,13 +77,13 @@ export function SetupGuide() {
             className="p-[28px] max-[760px]:px-[18px] max-[760px]:py-[22px]"
           >
             <div>
-              <h3 className="mb-[10px] text-[22px]">{step.title}</h3>
+              <h3 className="mb-2">{step.title}</h3>
               <p className="mb-[24px] min-h-[52px] text-pretty text-muted">
                 {step.description}
               </p>
               <CopyCommand
                 command={step.command}
-                note={`Step ${index + 1} of 3 on Windows. LuxEngine builds from source.`}
+                note={`Step ${index + 1} of 3 on Windows.`}
               />
             </div>
           </TabsContent>
