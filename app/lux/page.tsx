@@ -7,7 +7,7 @@ import { Arrow } from "@/components/Icons";
 import { ScenePreview } from "@/components/ScenePreview";
 import { Roadmap } from "@/components/Roadmap";
 import { SetupGuide } from "@/components/SetupGuide";
-import { luxReleasesUrl, luxRepoUrl } from "@/lib/navigation";
+import { luxReleasesUrl, luxRepoUrl, luxSourceUrl } from "@/lib/navigation";
 import { loadRoadmap } from "@/lib/github-roadmap";
 import { RELEASE, formatDate } from "@/lib/roadmap";
 
@@ -16,12 +16,12 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "LuxEngine",
   description:
-    "My open-source 3D game engine and editor for Windows and Linux. I wrote it in C++23 and use Vulkan for rendering. DirectX 12 is coming.",
+    "My open-source 3D game engine and editor for Windows and Linux. I wrote it in C++20. It renders with Vulkan today, and DirectX 12 is planned.",
 };
 
 const specs = [
-  { term: "Language", detail: "C++23" },
-  { term: "Graphics", detail: "Vulkan, through NVIDIA NRI" },
+  { term: "Language", detail: "C++20" },
+  { term: "Graphics", detail: "Vulkan today, DirectX 12 planned" },
   { term: "Platforms", detail: "Windows, Linux" },
   { term: "License", detail: "Apache-2.0" },
   { term: "Status", detail: "In development" },
@@ -29,11 +29,12 @@ const specs = [
 
 // Rendering details come from documentation/docs/rendering.md.
 const rendering = [
+  { term: "Graphics API", detail: "Vulkan through NVIDIA NRI. The Direct3D backends aren’t built yet." },
   { term: "Bloom", detail: "FFT convolution with a configurable glare kernel." },
   { term: "Lighting", detail: "Deferred PBR. Point and spot lights are culled per froxel cluster." },
   { term: "Area lights", detail: "Linearly Transformed Cosines (LTC) for 4 shapes: rect, disk, sphere, and tube." },
   { term: "Sun shadows", detail: "Cascaded shadow maps. 2K by default." },
-  { term: "Ambient occlusion", detail: "Ground-truth ambient occlusion (GTAO)." },
+  { term: "Ambient occlusion", detail: "Ground-truth ambient occlusion (GTAO), with a temporal pass and a denoiser." },
   { term: "Reflections", detail: "Screen-space reflections (SSR) using hierarchical depth." },
   { term: "Anti-aliasing", detail: "Subpixel Morphological Anti-Aliasing (SMAA)." },
   { term: "Exposure", detail: "4 modes: manual, EV100, physical camera, or histogram auto-exposure." },
@@ -44,9 +45,12 @@ const rendering = [
 const systems = [
   { term: "Soundwave", detail: "Material-based sound transmission, reflection and doorway paths, and GPU reverb rays." },
   { term: "Mixer", detail: "miniaudio playback. Up to 8 effects per bus." },
-  { term: "Physics", detail: "Jolt for 3D. Box2D for 2D, with box and circle colliders." },
+  { term: "Physics", detail: "Jolt for 3D, with a character controller and cached mesh colliders. Box2D for 2D, with box and circle colliders." },
   { term: "Scripting", detail: "C# on .NET 10 via Coral, with hot reload and attribute-driven inspectors." },
   { term: "Editor", detail: "Docking ImGui panels, gizmos, snapshot undo, a material editor, and a profiler." },
+  { term: "Animation", detail: "Skinned glTF and FBX models with cross-fades, root motion, and a state-machine graph. Windows only so far." },
+  { term: "Game UI", detail: "Screen-space canvases with anchors and layout, buttons, sliders, and keyboard and gamepad navigation." },
+  { term: "Particles", detail: "CPU particles with bursts, curves over life, and flipbooks. Each system is one instanced draw." },
   { term: "Scenes", detail: "EnTT scenes saved as YAML. Prefab variants keep per-component overrides." },
   { term: "Export", detail: "Binary asset and shader packs. Lux-Runtime runs them outside the editor." },
 ];
@@ -60,7 +64,7 @@ export default async function LuxPage() {
       <main id="main-content" data-product="lux">
         <section className="wrap product-hero" id="overview">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/#products">Work</Link>
+            <Link href="/#work">Work</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">LuxEngine</span>
           </nav>
@@ -75,12 +79,15 @@ export default async function LuxPage() {
           </div>
           <div className="product-pitch">
             <p className="lede">
-              My 3D engine and editor. I use it to experiment with rendering,
-              physics, and sound. I’m working toward DirectX 12 support.
+              My open-source 3D game engine and editor, written in C++20. I
+              use it to experiment with rendering, physics, and sound.
             </p>
             <div className="button-row">
               <a href={luxReleasesUrl} className="button button-primary">
                 Download a pre-release <Arrow diagonal />
+              </a>
+              <a href={luxSourceUrl} className="text-link">
+                View the source <Arrow diagonal />
               </a>
               <a href="#setup" className="text-link">
                 Build from source <Arrow />
@@ -129,9 +136,9 @@ export default async function LuxPage() {
           </div>
           <div className="inside-note">
             <p>
-              I haven’t added skeletal animation, game UI, particles, terrain,
-              navigation, or networking. The engine runs on Windows and Linux
-              with Vulkan.
+              Not there yet: networking, AI navigation, and terrain, which is
+              still on a branch. Skeletal animation isn’t verified on Linux,
+              game UI is screen space only, and particles run on the CPU.
             </p>
             <a
               href={`${luxRepoUrl}/blob/dev/README.md#what-works-today`}
