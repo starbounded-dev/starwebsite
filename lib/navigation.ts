@@ -5,6 +5,8 @@ export type Section = "studio" | "lux";
 
 export const siteUrl = "https://www.starbounded.com";
 export const githubOrgUrl = "https://github.com/starbounded-dev";
+export const launcherRepoUrl = "https://github.com/starbounded-dev/starbounded-launcher";
+export const siteRepoUrl = "https://github.com/starbounded-dev/starwebsite";
 export const luxRepoUrl = "https://github.com/starbounded-dev/LuxEngine";
 // The default branch (master) is stale and carries an older license; current
 // work and the Apache-2.0 license live on dev.

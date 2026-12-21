@@ -4,14 +4,14 @@ Starbounded is an independent software studio in Canada. The site speaks as "we"
 
 ## The idea
 
-The logo is a star held between two bounding-box corners. The home page does the same thing with real data: every star on the chart is a public commit, and visitors put bounds around them. The angle is the hour of day (midnight at the top), the distance from the centre is the date, and the size is how many lines changed. Nothing on the chart is decorative, so don't add stars that aren't commits.
+The logo is a star held between two bounding-box corners. The home page opens on a night sky over the curve of a world, and does the same thing: drag across the stars and the ones inside the bounds join into a constellation.
 
-`npm run sky:sync` rebuilds the data. `lib/sky.ts` has the geometry.
+Each project has its own constellation (`components/Constellation.tsx`): a lantern for LuxEngine, a rocket for the launcher, the mark for this site. A new project needs a new figure. `lib/stars.ts` places the stars and `components/NightSky.tsx` draws them.
 
 ## Colour
 
 - **Dark** (default) is a night sky: deep blue, not black. **Light** is a printed star atlas: ink stars on cool white paper.
-- **Star yellow** marks what is inside bounds, the star in the logo, and the main button. In light mode, bounds are burnt orange because yellow doesn't show on paper.
+- **Star yellow** marks stars someone has joined, the star in the logo, and the main button. In light mode, joined stars are burnt orange because yellow doesn't show on paper.
 - **LuxEngine** pages set `data-product="lux"`, which swaps the action colours for the violet in its logo. The LuxEngine logo is only used for LuxEngine.
 - Tokens are at the top of `app/base.css`.
 
@@ -21,7 +21,7 @@ Mona Sans, with headlines at the wide end of its width axis. Two weights, 400 an
 
 ## Pages
 
-- `/` is Starbounded: the star chart, what we're making, the studio, contact.
+- `/` is Starbounded: the night sky, what we're making, the studio, contact.
 - `/lux` is LuxEngine: what it does, captures, what's missing, how to build it.
 - `/lux/roadmap` is the live project board.
 - `/docs` is the LuxEngine documentation, with search.

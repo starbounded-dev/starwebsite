@@ -24,16 +24,6 @@ npm run build
 
 In Windows environments where Turbopack cannot create worker processes, use `npm run dev -- --webpack` and `npm run build -- --webpack`.
 
-## The star chart
-
-Every star on the home page is a commit in one of our public repositories. Refresh the data and commit it whenever you like, for example before a release:
-
-```sh
-npm run sky:sync -- --repo lux=<path to a LuxEngine clone>
-```
-
-Without `--repo` the script clones each repository itself, which is slow for LuxEngine. It writes `lib/sky.json` (positions) and `public/sky.json` (commit subjects). To add a project, add it to the lists in `scripts/sky.mjs` and `lib/sky.ts`. Only add public repositories: commit subjects are published.
-
 ## Frontend structure
 
 The pages, shared header/footer, and roadmap content remain Server Components. Client components handle tabs, the mobile navigation, clipboard actions, the screenshot dialog, and theme state.
@@ -70,7 +60,7 @@ The LuxEngine page gallery has 15 editor screenshots, listed in `lib/screenshots
 
 The LuxEngine page opens with public/images/lux-hero.webp (2560 x 1392), the Sponza vaults capture resized. The screenshot is shown in full, without overlaid text or cropping. The gallery and full-size viewer also show the complete captures.
 
-The social preview for the home page is drawn from the star chart by `app/opengraph-image.tsx`.
+The social preview for the home page is drawn from the same night sky by `app/opengraph-image.tsx`.
 
 ## Logos
 
