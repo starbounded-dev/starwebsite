@@ -11,7 +11,7 @@
 Every box here must be ticked before this can merge. The "PR checklist" check fails until they are. If an item truly doesn't apply, tick it and say why on the same line.
 
 - [ ] Tests, lint and typecheck pass locally (`npm test`, `npm run lint`, `npx tsc --noEmit`), and new behaviour has a test
-- [ ] The production build passes (`npm run build`, which also runs the strict docs build)
+- [ ] The production build passes (`npm run build`, which also checks every docs link)
 - [ ] Every new or changed claim about LuxEngine has a source: its README, its code, or a recorded measurement, on the branch where current work lives (see `.claude/skills/website-copy`)
 - [ ] Checked in a browser at desktop and phone width, in dark and light themes, with no console errors (or: no visible change)
 - [ ] The linked issue is in "Why", or there's no issue for this

@@ -50,7 +50,7 @@ On Linux you can wrap the editor or the player in an AppImage. It bundles the bi
 ## Before you ship anything
 
 - **Check Audio Validation** in the Audio Debugger. It reports the problems that make an exported game silent.
-- **Licences.** LuxEngine is Apache-2.0. The libraries it's built on keep their own licences; the engine's [NOTICE](https://github.com/starbounded-dev/LuxEngine/blob/feature/lucky-merge/NOTICE) lists them. A licence audit before 2027.1 is on the roadmap (X9).
+- **Licences.** LuxEngine is Apache-2.0. The libraries it's built on keep their own licences; the engine's [NOTICE](https://github.com/starbounded-dev/LuxEngine/blob/dev/NOTICE) lists them. A licence audit before 2027.1 is on the roadmap (X9).
 - **Use `dist`.** The `dist` configuration has link-time optimisation and leaves out Tracy and Aftermath.
 
 ## What's missing

@@ -3,7 +3,7 @@
     "title": "LuxEngine Project Roadmap",
     "url": "https://github.com/orgs/starbounded-dev/projects/3"
   },
-  "syncedAt": "2026-12-05T02:15:26.533Z",
+  "syncedAt": "2026-12-21T22:54:51.243Z",
   "items": [
     {
       "kind": "issue",
@@ -2353,6 +2353,19 @@
       "parent": null,
       "subIssues": null,
       "closedAt": "2026-11-26T07:51:14Z"
+    },
+    {
+      "kind": "issue",
+      "number": 268,
+      "title": "README contradicts itself on particles and on packaged releases",
+      "url": "https://github.com/starbounded-dev/LuxEngine/issues/268",
+      "status": "Todo",
+      "priority": null,
+      "size": null,
+      "milestone": null,
+      "parent": null,
+      "subIssues": null,
+      "closedAt": null
     },
     {
       "kind": "pr",

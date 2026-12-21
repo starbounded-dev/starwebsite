@@ -17,7 +17,7 @@ import * as roadmap from "../lib/roadmap";
 import { MobileNav } from "../components/MobileNav";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { InteractionProvider } from "../components/InteractionProvider";
-import { navigationLinks } from "../lib/navigation";
+import { studioLinks } from "../lib/navigation";
 import { setTestWidth } from "./setup";
 
 afterEach(() => {
@@ -243,9 +243,9 @@ test("mobile navigation dismisses with Escape, outside click, and desktop breakp
   act(() => setTestWidth(360));
   render(
     <MobileNav
-      links={navigationLinks}
+      links={studioLinks}
       sourceUrl="https://github.com/starbounded-dev"
-      engine
+      current="/lux"
     />,
   );
   const trigger = screen.getByRole("button", { name: "Open navigation" });

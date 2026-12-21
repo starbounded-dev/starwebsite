@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { InteractionProvider } from "@/components/InteractionProvider";
+import { siteUrl } from "@/lib/navigation";
 
 // One family carries the brand: the width axis gives headlines their wide voice.
 const monaSans = Mona_Sans({
@@ -19,42 +20,21 @@ const jetBrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+const title = "Starbounded: an independent software studio";
 const description =
-  "I built LuxEngine, my own open-source 3D game engine and editor, in C++20. It renders with Vulkan today, and DirectX 12 is planned.";
+  "Starbounded is an independent software studio in Canada. We make tools for building worlds, in public.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://starbounded.com"),
-  title: {
-    default: "Starbounded — My work on LuxEngine",
-    template: "%s | Starbounded",
-  },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | Starbounded" },
   description,
-  openGraph: {
-    title: "Starbounded — My work on LuxEngine",
-    description,
-    url: "https://starbounded.com",
-    siteName: "Starbounded",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/lux-dist-renderer.webp",
-        width: 3840,
-        height: 2088,
-        alt: "Sponza running in the LuxEngine editor",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Starbounded — My work on LuxEngine",
-    description,
-  },
+  openGraph: { title, description, url: "/", siteName: "Starbounded", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Matches the dark default page colour (--paper).
 export const viewport: Viewport = {
-  themeColor: "#100d12",
+  themeColor: "#0c1230",
 };
 
 export default function RootLayout({

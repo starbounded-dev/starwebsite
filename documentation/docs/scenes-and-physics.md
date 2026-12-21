@@ -37,9 +37,8 @@ Mesh colliders do double duty: the acoustics use them as the level's geometry, a
 ## What's missing
 
 - **No joints**, in 3D or 2D: no hinges, sliders, springs or fixed joints.
-- **No physics queries from C#.** The engine has raycasts, shape casts and overlaps in C++, but scripts can't call them yet.
 - **No vehicles, soft bodies, cloth or ragdolls.**
 - **2D is thin**: no polygon, capsule or edge colliders, no tilemap collision, and Box2D steps once per frame rather than on a fixed step.
 - **Not yet driven in Play:** the 2027.1 plan lists the character controller and fixed update as built but never run through Play. Treat them as early.
 
-Joints are wanted for 2027.1. Physics queries, full 2D physics (polygon, capsule and edge colliders, tilemap collision, a fixed step) and a 2D project type are must-haves (M4 and M11 on the [project board](https://github.com/orgs/starbounded-dev/projects/3)).
+Joints are wanted for 2027.1. Full 2D physics (polygon, capsule and edge colliders, tilemap collision, a fixed step) and a 2D project type are a must-have (M11 on the [project board](https://github.com/orgs/starbounded-dev/projects/3)).
