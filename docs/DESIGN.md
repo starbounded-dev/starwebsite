@@ -4,14 +4,12 @@ Starbounded is an independent software studio in Canada. The site speaks as "we"
 
 ## The idea
 
-The logo is a star held between two bounding-box corners. The home page opens on a night sky over the curve of a world, and does the same thing: drag across the stars and the ones inside the bounds join into a constellation.
-
-Each project has its own constellation (`components/Constellation.tsx`): a lantern for LuxEngine, a rocket for the launcher, the mark for this site. A new project needs a new figure. `lib/stars.ts` places the stars and `components/NightSky.tsx` draws them.
+The logo is a star held between two bounding-box corners. The home page opens on a quiet, twinkling night sky over the curve of a world. No constellations, zodiac-like figures or project icons: the owner finds them strange. `lib/stars.ts` places the stars and `components/NightSky.tsx` draws them.
 
 ## Colour
 
 - **Dark** (default) is a night sky: deep blue, not black. **Light** is a printed star atlas: ink stars on cool white paper.
-- **Star yellow** marks stars someone has joined, the star in the logo, and the main button. In light mode, joined stars are burnt orange because yellow doesn't show on paper.
+- **Star yellow** marks the star in the logo, the main button and the underline on our address.
 - **LuxEngine** pages set `data-product="lux"`, which swaps the action colours for the violet in its logo. The LuxEngine logo is only used for LuxEngine.
 - Tokens are at the top of `app/base.css`.
 

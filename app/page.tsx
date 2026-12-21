@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Arrow } from "@/components/Icons";
 import { Nav } from "@/components/Nav";
-import { Constellation } from "@/components/Constellation";
 import { NightSky } from "@/components/NightSky";
 import { contactEmail, githubOrgUrl, launcherRepoUrl, siteRepoUrl } from "@/lib/navigation";
 
@@ -68,16 +67,6 @@ export default function Home() {
                 build in the open, one project at a time.
               </p>
             </div>
-            <ul className="hero-projects" role="list" aria-label="Our projects">
-              {projects.map((project) => (
-                <li key={project.key} data-project={project.key}>
-                  <a href={`#${project.key}`}>
-                    <Constellation project={project.key} />
-                    <span data-quiet>{project.name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </section>
         </NightSky>
 
@@ -86,7 +75,6 @@ export default function Home() {
           <ul className="projects" role="list">
             {projects.map((project) => (
               <li key={project.key} id={project.key}>
-                <Constellation project={project.key} />
                 <div className="project-copy">
                   <h3>{project.name}</h3>
                   <p>{project.what}</p>

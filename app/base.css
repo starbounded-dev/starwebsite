@@ -1,7 +1,7 @@
 /*
  * Starbounded tokens. Dark is a night sky and light is a printed star atlas:
- * ink stars on cool white paper. Star yellow is only for stars someone has joined,
- * the mark, and the one main button on a page. LuxEngine pages set
+ * ink stars on cool white paper. Star yellow is only for the mark,
+ * the underline on our address, and the one main button on a page. LuxEngine pages set
  * data-product="lux", which swaps the action colours for the engine's violet.
  */
 :root {
@@ -31,9 +31,6 @@
   --sky-glow: #6f7fd6;
   --sky-rim: #b9c6ff;
   --sky-air: #5d74e6;
-  --figure-lux: #cdb4ff;
-  --figure-launcher: #ffad7a;
-  --figure-site: #f6d757;
   --shot-edge: rgb(255 255 255 / 0.12);
 
   --type-body: 1.0625rem;
@@ -72,9 +69,6 @@
   --sky-glow: #bccbf2;
   --sky-rim: #8fa3e0;
   --sky-air: #b4c3f0;
-  --figure-lux: #6236b8;
-  --figure-launcher: #b4480f;
-  --figure-site: #8a6a00;
   --shot-edge: rgb(20 26 58 / 0.16);
 }
 [data-product="lux"] {

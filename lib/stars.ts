@@ -59,32 +59,3 @@ export function makeSky(width: number, height: number, quiet: readonly Rect[] = 
   }
   return { dust, bright };
 }
-
-/**
- * Joins the brightest stars in a box into one figure, always taking the
- * shortest next line. Returns pairs of indexes into `bright`, in drawing order.
- */
-export function connect(bright: readonly Star[], box: Rect, most = 11): [number, number][] {
-  const chosen = bright
-    .map((star, index) => ({ star, index }))
-    .filter(({ star }) => inside(star, box))
-    .sort((a, b) => b.star.r - a.star.r)
-    .slice(0, most);
-  if (chosen.length < 3) return [];
-  const joined = [chosen[0]];
-  const rest = chosen.slice(1);
-  const lines: [number, number][] = [];
-  while (rest.length) {
-    let best = { distance: Infinity, from: 0, to: 0 };
-    joined.forEach((a, from) =>
-      rest.forEach((b, to) => {
-        const distance = Math.hypot(a.star.x - b.star.x, a.star.y - b.star.y);
-        if (distance < best.distance) best = { distance, from, to };
-      }),
-    );
-    const [next] = rest.splice(best.to, 1);
-    lines.push([joined[best.from].index, next.index]);
-    joined.push(next);
-  }
-  return lines;
-}
