@@ -1,0 +1,90 @@
+/* The sky, and the LuxEngine home page. */
+@layer components {
+  /* The colour stops are placed around --horizon, which the 3D scene sets. */
+  .night {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: linear-gradient(var(--paper), var(--sky-high) 40%, var(--sky-low) 100%);
+  }
+  .night-stars { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+
+  .home { background: var(--paper); color: var(--ink); }
+  .hero {
+    --horizon: 59.6%;
+    height: 100svh; min-height: 620px; max-height: 1200px; margin-top: calc(-1 * var(--header)); touch-action: pan-y;
+    background: linear-gradient(var(--paper), var(--sky-high) calc(var(--horizon) * 0.4), var(--sky-low) calc(var(--horizon) * 0.8), var(--sky-horizon) var(--horizon), var(--paper) calc(var(--horizon) + 9%));
+  }
+  .hero > .night-stars { height: var(--horizon); }
+  .light-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms; }
+  .hero[data-scene] .light-scene { opacity: 1; }
+  /* The ground ends in the page's own colour. */
+  .hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 22%; background: linear-gradient(transparent, var(--paper)); }
+  .hero h1 {
+    position: absolute; inset: calc(var(--horizon) - 8vw) 0 auto; text-align: center; font-size: 15vw; line-height: 1;
+    pointer-events: none; transition: opacity 400ms;
+  }
+  .hero[data-scene] h1 { opacity: 0; }
+  .hero-copy {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px 40px;
+    padding-top: calc(var(--header) + clamp(28px, 6svh, 60px)); pointer-events: none;
+  }
+  .hero-copy > p { max-width: 23em; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.35; }
+  .hero-copy > a { flex: none; pointer-events: auto; }
+  .hero-hint { position: absolute; inset: auto 0 28px; text-align: center; color: var(--muted); opacity: 0; transition: opacity 400ms; pointer-events: none; }
+  .hero[data-scene]:not([data-moved]) .hero-hint { opacity: 1; }
+
+  .home-editor { padding-top: clamp(40px, 6vw, 88px); }
+  .home-editor-copy { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 40px; margin-bottom: 32px; }
+  .home-editor-copy p { max-width: 31em; color: var(--muted); }
+  .home-editor-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); outline: 1px solid var(--shot-edge); outline-offset: -1px; }
+
+  .abilities { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 32px clamp(32px, 4.5vw, 64px); padding-block: clamp(96px, 13vw, 184px); }
+  .abilities h2 { font-size: clamp(1.9rem, 3.35vw, 3.1rem); line-height: 1.24; text-wrap: wrap; }
+  .abilities h2 span {
+    cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  }
+  .abilities h2 span:hover { text-decoration-color: currentColor; }
+  .abilities h2 span[aria-pressed="true"] { color: var(--accent); text-decoration-color: currentColor; }
+  .ability-frame { position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; border-radius: var(--radius-panel); background: var(--code-bg); }
+  .ability-frame > div { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 220ms, visibility 220ms; }
+  .ability-frame > [data-on] { opacity: 1; visibility: visible; }
+  .ability-frame img { object-fit: cover; }
+  .ability-code { display: grid; align-content: center; height: 100%; overflow-x: auto; }
+  .ability-code pre { margin: 0; padding: 0 clamp(16px, 4vw, 64px); background: none !important; font: clamp(0.6875rem, 1.3vw, 1.125rem) / 1.65 var(--font-code), monospace; }
+  .ability-view > p { min-height: 3.1em; margin-top: 18px; color: var(--muted); }
+  .ability-view > p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  .home-start { border-top: 1px solid var(--line); padding-block: clamp(64px, 8vw, 120px); }
+  .home-start > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(32px, 4.5vw, 64px); }
+  .home-start .wrap > div p { max-width: 24em; margin-block: 18px 28px; color: var(--muted); }
+  .home-start li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; gap: 4px 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .home-start li:first-child { padding-top: 4px; }
+  .home-start li a { justify-self: start; font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 600; font-variation-settings: "wdth" 112; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .home-start li a:hover { text-decoration-thickness: 2px; }
+  .home-start li p { color: var(--muted); }
+
+  .home-dawn { padding-block: clamp(110px, 13vw, 190px) clamp(170px, 18vw, 260px); background: linear-gradient(var(--paper), #2a3a8c 40%, #8b7fcf 68%, #f0a889 88%, #ffdcae); }
+  .home-dawn h2 { max-width: 11em; font-size: clamp(2.5rem, 7vw, 6.75rem); line-height: 1; letter-spacing: -0.045em; }
+  .home-dawn p { max-width: 26em; margin-top: 32px; font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+  .home .site-footer { border: 0; background: #ffdcae; color: #1a1a3a; }
+  .home .site-footer :is(.footer-brand, .brand-mark, nav a) { color: inherit; }
+  .home .site-footer nav a:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .abilities, .home-start > .wrap { grid-template-columns: minmax(0, 1fr); }
+    /* On a phone the picture sits right above the sentence that changes it. */
+    .ability-view { order: -1; }
+    .ability-frame { aspect-ratio: 4 / 3; }
+    .ability-view > p { min-height: 6.2em; }
+  }
+  @media (max-width: 700px) {
+    .hero { --horizon: 61.7%; }
+    .hero h1 { inset-block-start: calc(var(--horizon) - 10vw); font-size: 17vw; }
+    .hero-copy, .home-editor-copy { flex-direction: column; }
+    .home-editor { padding-right: 0; }
+    .home-editor-copy { padding-right: var(--gutter); }
+    .home-editor-shot { overflow: hidden; }
+    .home-editor-shot img { width: 170%; max-width: none; }
+    .home-start li { grid-template-columns: minmax(0, 1fr); }
+  }
+}

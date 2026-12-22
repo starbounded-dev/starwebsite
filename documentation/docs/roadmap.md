@@ -11,11 +11,11 @@ The plan for the next release lives on the [LuxEngine project board](https://git
 
 on **Windows and on Linux**, and the exported game runs on a PC with nothing installed.
 
-Measured against that, the engine today is strong in rendering, audio, physics and asset packing, and has four holes: no animation, no game UI, a thin C# API, and a lot of code that builds but has never been run.
+Measured against that, rendering, audio, physics and asset packing are the furthest along. Animation is new and only verified on Windows, game UI is screen space only, the C# API still lacks input actions and save games, and 2D has no tilemaps. A lot of code also builds but hasn't been run in the editor yet.
 
 ## The must-haves
 
-The [roadmap on the LuxEngine page](https://www.starbounded.com/lux#roadmap) reads the project board and shows the current must-haves, their sub-issues, sizes and progress. Open a card to see its issue and the latest discussion. This guide describes the release goal; the board owns the changing list of work.
+The [roadmap page](https://www.starbounded.com/lux/roadmap) reads the project board and shows the current must-haves, their sub-issues, sizes and progress. Open a card to see its issue and the latest discussion. This guide describes the release goal; the board owns the changing list of work.
 
 ## Wanted, if there's time
 
@@ -29,4 +29,4 @@ Some things are never planned: temporal rendering (TAA or temporal upscalers), a
 
 ## Following along
 
-The roadmap section on the [LuxEngine page](https://www.starbounded.com/lux#roadmap) shows the same board: wanted items, must-haves not started, what's in progress, and the latest merged work. Each card links to its issue.
+The [roadmap page](https://www.starbounded.com/lux/roadmap) shows the same board: wanted items, must-haves not started, what's in progress, and the latest merged work. Each card links to its issue.

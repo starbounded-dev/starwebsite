@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# MkDocs local environment and generated site
+# Leftovers from the old MkDocs setup
 /.venv-docs/
 /documentation/site/
-/documentation/.cache/
 /public/docs/
 __pycache__/

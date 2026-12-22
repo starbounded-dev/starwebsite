@@ -1,6 +1,6 @@
 # Scripting in C#
 
-Game logic in LuxEngine is written in C#. Scripts run on **.NET 10**, hosted inside the engine by [Coral](https://github.com/StudioCherno/Coral). The API lives in the `Lux` namespace, in the engine's `ScriptCore` project. Everything on this page was checked against `ScriptCore/Source/Lux/` on [`feature/lucky-merge`](https://github.com/starbounded-dev/LuxEngine/tree/feature/lucky-merge), the newest work, which is on its way into `dev` through pull request 36. On `dev` today, scripting is still on .NET 9 and some of the calls below don't exist yet.
+Game logic in LuxEngine is written in C#. Scripts run on **.NET 10**, hosted inside the engine by [Coral](https://github.com/StudioCherno/Coral). The API lives in the `Lux` namespace, in the engine's `ScriptCore` project. This page follows the public `dev` branch.
 
 The scripting API is still partial. Read [what's missing](#whats-missing) before you plan a game around it.
 
@@ -86,21 +86,26 @@ Press **Ctrl+R** in the editor, or use **Edit → Reload C# Assembly**, to rebui
 
 **Logging.** `Log.Trace`, `Log.Info`, `Log.Warn` and `Log.Error`, which land in the editor's Log panel.
 
-**Vectors.** `Vector2`, `Vector3` and `Vector4`.
+**Maths.** `Vector2`, `Vector3`, `Vector4`, `Quaternion`, `Color`, `Mathf` and `Random`.
+
+**Time.** `Time`, with a time scale, plus timers and coroutines.
+
+**Physics queries.** Rays, shape casts and overlaps, filtered with layer masks.
+
+**Scenes.** Load a scene in place of the current one or alongside it, and keep chosen entities across the load.
 
 The editor's **Help** panel (F1) has a generated API reference with a page per type.
 
 ## What's missing
 
-As of November 2026:
+As of December 2026:
 
-- **No physics queries.** You can push rigid bodies around, but there's no raycast, shape cast or overlap test from C#. The engine has them in C++; they aren't bound yet.
-- **No renderer API.** Scripts can't change lights, materials or post-processing.
-- **No scene loading.** Scripts can create, spawn and destroy entities, but can't load, unload or switch scenes.
-- **Few maths types.** There's no `Quaternion`, `Mathf` or `Time` class yet. Use `System.MathF` meanwhile.
+- **No input actions.** Scripts read keys, buttons and axes directly, so there's nothing for players to rebind yet.
+- **No save-game API.**
+- **No joints, navigation or particles** from C#.
 - **No step debugger** for scripts inside the editor.
 
-All of these except the debugger are planned for 2027.1 under must-have M4, "C# API completion", on the [project board](https://github.com/orgs/starbounded-dev/projects/3).
+The first two are next on the engine's [development list](https://github.com/starbounded-dev/LuxEngine/blob/dev/README.md#active-development).
 
 ## Building the script project
 

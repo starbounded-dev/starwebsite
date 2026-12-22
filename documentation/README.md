@@ -1,33 +1,21 @@
 # LuxEngine documentation
 
-MkDocs with Material for MkDocs, using the LuxEngine logo and Starbounded's violet and silver palette. Source pages live in `docs/`; the generated `site/` directory is ignored by Git.
+The pages at https://www.starbounded.com/docs are the Markdown files in `docs/`, rendered by the website itself (`lib/docs.ts`). There is no separate docs tool.
 
-## Preview locally
+## Edit a page
 
-From the website repository root on Windows:
+Run `npm run dev` from the repository root and open http://localhost:3000/docs. Reload the page to see a Markdown change.
 
-```powershell
-python -m venv .venv-docs
-.\.venv-docs\Scripts\python -m pip install -r documentation/requirements.txt
-.\.venv-docs\Scripts\python -m mkdocs serve --config-file documentation/mkdocs.yml
-```
+- Link to other pages with relative links, like `[Audio](audio.md#make-a-sound)`, so they also work on GitHub.
+- Notes use `!!! note "Title"` followed by a body indented with four spaces.
+- Images live in `docs/assets/images/`, with a copy of the same name in `public/images/`.
 
-Or, after installing dependencies, run `npm run docs:serve`. Open the address printed by MkDocs. The server rebuilds when a Markdown page changes.
+## Add a page
 
-On macOS or Linux, use `.venv-docs/bin/python` instead of `.venv-docs\Scripts\python`.
+Add the Markdown file, then list it in `lib/docs-nav.ts`. The sidebar, search, sitemap and previous/next links come from that list.
 
-## Check before publishing
+## Checks
 
-```powershell
-.\.venv-docs\Scripts\python -m mkdocs build --strict --config-file documentation/mkdocs.yml
-```
+`npm test` and `npm run build` fail on a link to a page, heading or image that doesn't exist, and `npm test` fails if a Markdown file isn't listed.
 
-The strict build checks navigation, local links, and heading anchors. Add each new page to `nav` in `mkdocs.yml`. Use relative Markdown links so they work both on GitHub and in the generated site.
-
-## Hosting
-
-The docs are published at https://www.starbounded.com/docs/ with the existing Next.js website. `npm run docs:build` writes static files to `public/docs/`; the main `dev` and `build` commands run it automatically. Generated files are ignored by Git.
-
-The root `vercel.json` creates an isolated Python environment and installs the pinned requirements before the normal Next.js build. The strict MkDocs check runs as part of every website deployment, so broken documentation links fail the build. No separate hosting project, DNS record, or credentials are needed.
-
-MkDocs uses flat `.html` page URLs so navigation, search, and assets work within `/docs/`. Next.js redirects `/docs` to `/docs/` and serves the generated index there. The docs theme is independent of the marketing site's CSS and includes its own light/dark toggle.
+Old `/docs/<page>.html` addresses redirect to `/docs/<page>`.
