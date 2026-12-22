@@ -1,6 +1,6 @@
 ---
 name: website-copy
-description: Rules for writing or editing any text on starbounded.com or in the LuxEngine docs (pages, feature lists, roadmap wording, MkDocs guides). Use before changing user-facing copy in app/, components/, lib/ or documentation/.
+description: Rules for writing or editing any text on starbounded.com or in the LuxEngine docs (pages, feature lists, roadmap wording, docs guides). Use before changing user-facing copy in app/, components/, lib/ or documentation/.
 ---
 
 # Website and docs copy
@@ -14,7 +14,7 @@ Specific beats impressive. A senior graphics programmer should finish a page tru
 3. **What the reader gets first, how it works second, a link for depth.** One idea per sentence. Specific does not mean dense: no stacks of six noun phrases.
 4. **Numbers only when measured,** with the hardware and scene ("1.81 ms GPU on an RTX 4070 Ti, Benchmark scene"). Otherwise say "not measured yet" or leave it out.
 5. **Say plainly what is missing or partial.** "No skeletal animation yet." "The scripting API has no physics bindings." Honesty is the brand.
-6. **Depth follows the page.** `/lux` and the docs go deep. The home page introduces the company and stays plain.
+6. **Depth follows the page.** `/lux` and the docs go deep. The home page is about Starbounded, not LuxEngine, and stays plain. Only name projects whose repositories are public.
 7. **No filler, marketing or technical.** Not: utilize, leverage, seamless, robust, cutting-edge, powerful, ensure, empower, next-generation, "it's not just X, it's Y".
 
 House style from `docs/DESIGN.md` still applies: sentence case, no uppercase label text, no monospace outside code, one filled button per page.

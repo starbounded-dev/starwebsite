@@ -6,7 +6,7 @@ Audio is built into LuxEngine. Nothing needs installing, and nothing ships besid
 - **Acoustics** come from **Soundwave**, the engine's own acoustic kernel. It muffles a sound behind a wall according to the wall's material, finds routes around corners and through doorways so a source next door stays audible, and measures the reverb of the room around the listener. The listener's reverb rays run on the GPU, and the per-source solves run on worker threads.
 
 !!! note "Which version this describes"
-    This is the audio engine on [`feature/lucky-merge`](https://github.com/starbounded-dev/LuxEngine/tree/feature/lucky-merge), which replaced FMOD in November 2026 and is on its way into `dev` through [pull request 36](https://github.com/starbounded-dev/LuxEngine/pull/36). Until that merges, `dev` still uses FMOD.
+    This is the audio engine on the public `dev` branch. It replaced FMOD in November 2026 through [pull request 36](https://github.com/starbounded-dev/LuxEngine/pull/36).
 
 ## Try the demo
 

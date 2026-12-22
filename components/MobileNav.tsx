@@ -14,15 +14,15 @@ import type { NavigationLink } from "@/lib/navigation";
 type MobileNavProps = {
   links: readonly NavigationLink[];
   sourceUrl: string;
-  engine: boolean;
+  current?: string;
 };
 
-export function MobileNav({ links, sourceUrl, engine }: MobileNavProps) {
+export function MobileNav({ links, sourceUrl, current }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1001px)");
+    const desktop = window.matchMedia("(min-width: 901px)");
     const dismiss = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -71,37 +71,23 @@ export function MobileNav({ links, sourceUrl, engine }: MobileNavProps) {
           firstLink.current?.focus();
         }}
         onCloseAutoFocus={(event) => {
-          if (window.matchMedia("(min-width: 1001px)").matches)
+          if (window.matchMedia("(min-width: 901px)").matches)
             event.preventDefault();
         }}
       >
         <nav aria-label="Mobile navigation">
-          {links.map((link, index) =>
-            link.document ? (
-              <a
-                ref={index === 0 ? firstLink : undefined}
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-                <Arrow />
-              </a>
-            ) : (
-              <Link
-                ref={index === 0 ? firstLink : undefined}
-                key={link.href}
-                href={link.href}
-                aria-current={
-                  engine && link.href === "/lux" ? "page" : undefined
-                }
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-                <Arrow />
-              </Link>
-            ),
-          )}
+          {links.map((link, index) => (
+            <Link
+              ref={index === 0 ? firstLink : undefined}
+              key={link.href}
+              href={link.href}
+              aria-current={link.href === current ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+              <Arrow />
+            </Link>
+          ))}
           <a href={sourceUrl} onClick={() => setOpen(false)}>
             GitHub <Arrow diagonal />
           </a>

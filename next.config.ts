@@ -1,18 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
   devIndicators: false,
-  skipTrailingSlashRedirect: true,
   async redirects() {
+    // The docs used to be flat .html files.
     return [
-      // Match only the slashless URL; /docs/ must reach the index rewrite.
-      { source: "/docs((?!/)$)", destination: "/docs/", permanent: true },
+      { source: "/docs/index.html", destination: "/docs", permanent: true },
+      { source: "/docs/:page([a-z-]+)\\.html", destination: "/docs/:page", permanent: true },
     ];
-  },
-  async rewrites() {
-    return [{ source: "/docs/", destination: "/docs/index.html" }];
   },
 };
 

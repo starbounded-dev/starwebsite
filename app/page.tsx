@@ -1,250 +1,116 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Bounds } from "@/components/Bounds";
+import { Abilities, type Ability } from "@/components/Abilities";
 import { Footer } from "@/components/Footer";
-import { Arrow } from "@/components/Icons";
+import { LightScene } from "@/components/LightScene";
 import { Nav } from "@/components/Nav";
-import { contactEmail, luxReleasesUrl, luxRepoUrl } from "@/lib/navigation";
+import { NightSky } from "@/components/NightSky";
+import { highlight } from "@/lib/highlight";
+import { luxReleasesUrl, luxSourceUrl } from "@/lib/navigation";
+import { RELEASE } from "@/lib/roadmap";
 
-// Counted from the engine's dev tree at this revision. The file counts cover
-// Core/Source and Editor/Source (.cpp, .h, .hpp), and Editor/Resources/Shaders
-// (.glsl and .hlsl), respectively. Vendored code and shader headers are excluded.
-const statsRevision = "b613aa269e8f2555b74132cf926396a623c63c29";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-function WorkCapture({
-  src,
-  alt,
-  caption,
-  width = 3840,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-  width?: number;
-}) {
+const script = `public class Mover : Entity
+{
+    public float Speed = 3.0f;
+
+    void OnUpdate(float ts)
+    {
+        if (Input.IsKeyDown(KeyCode.W))
+            Translation = Translation
+                + new Vector3(0, 0, -Speed * ts);
+    }
+}`;
+
+// Claims come from the LuxEngine README on dev. See .claude/skills/website-copy.
+const abilities: Ability[] = [
+  {
+    phrase: "draws hundreds of lights",
+    caption: "ManyLights, a test scene full of small point lights. Turn an effect off and you don’t pay for it.",
+    docs: { label: "Rendering docs", href: "/docs/rendering" },
+    image: { src: "/images/view-many-lights.webp", alt: "Rows of dark cubes lit by pools of colored light" },
+  },
+  {
+    phrase: "throws things around",
+    caption: "The physics yard, where hundreds of rigid bodies tumble off a ramp.",
+    docs: { label: "Physics docs", href: "/docs/scenes-and-physics" },
+    image: { src: "/images/view-physics-yard.webp", alt: "Hundreds of capsules and spheres scattered below a ramp" },
+  },
+  {
+    phrase: "carries sound through rooms",
+    caption: "It works out how a sound reaches you from the shape of the room and what it’s made of.",
+    docs: { label: "Audio docs", href: "/docs/audio" },
+    image: { src: "/images/view-sponza-vaults.webp", alt: "Sunlit stone vaults and hanging banners in Sponza" },
+  },
+  {
+    phrase: "runs your C#",
+    caption: "Scripts hot reload while the editor runs, and their public fields show up in the inspector.",
+    docs: { label: "Scripting docs", href: "/docs/scripting" },
+  },
+];
+
+export default async function Home() {
+  const code = await highlight(script, "csharp");
   return (
-    <figure className="portfolio-capture">
-      <div className="portfolio-shot">
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={2088}
-          sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 56px), (max-width: 1280px) 58vw, 720px"
-        />
-      </div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
-export default function Home() {
-  return (
-    <>
-      <Nav />
+    <div className="always-night home">
+      <Nav themed={false} />
       <main id="main-content">
-        <section className="wrap portfolio-work" id="products" aria-labelledby="home-title">
-          <div className="portfolio-intro">
-            <h1 id="home-title">I’m building LuxEngine</h1>
-            <p>
-              It’s my open-source 3D game engine and editor for Windows and
-              Linux. I wrote it in C++23 and use Vulkan for rendering.
-              DirectX 12 is coming.
-            </p>
-            <div className="button-row">
-              <Link href="/lux" className="button button-primary">
-                See LuxEngine <Arrow />
-              </Link>
-              <a href="#built" className="text-link">
-                See the work <Arrow />
-              </a>
-            </div>
+        <NightSky className="hero">
+          <LightScene />
+          <h1>LuxEngine</h1>
+          <div className="wrap hero-copy">
+            <p data-quiet>An open-source 3D game engine and editor for Windows and Linux.</p>
+            <a href={luxReleasesUrl} className="button">Download a pre-release</a>
           </div>
-          <figure className="portfolio-capture" id="lux">
-            <div className="portfolio-frame">
-              <Bounds />
-              <Link
-                href="/lux#screenshots"
-                className="portfolio-shot"
-                aria-label="Browse LuxEngine screenshots"
-              >
-                <Image
-                  src="/images/lux-hero.webp"
-                  alt="The LuxEngine editor running Sponza, with sunlit stone vaults in the viewport beside the scene hierarchy and renderer settings"
-                  width={2560}
-                  height={1392}
-                  preload
-                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 56px), (max-width: 1100px) 57vw, 750px"
-                />
-              </Link>
-            </div>
-            <figcaption>Sponza running in the LuxEngine editor.</figcaption>
-          </figure>
-        </section>
+          <p className="hero-hint" aria-hidden="true">Move the light</p>
+        </NightSky>
 
-        <section className="wrap portfolio-stats" aria-labelledby="stats-title">
-          <div className="portfolio-stats-heading">
-            <h2 id="stats-title">LuxEngine in numbers</h2>
-            <a href={`${luxRepoUrl}/tree/${statsRevision}`} className="text-link">
-              Source snapshot · Dec 4, 2026 <Arrow diagonal />
-            </a>
+        <section className="wrap home-editor" aria-labelledby="editor-title">
+          <div className="home-editor-copy">
+            <h2 id="editor-title">The editor</h2>
+            <p>Build the scene, write the scripts and press play in one window. This is it running the Benchmark scene.</p>
           </div>
-          <dl className="portfolio-details">
-            <div>
-              <dt>Commits in dev history</dt>
-              <dd>1,488</dd>
-            </div>
-            <div>
-              <dt>C++ source and header files</dt>
-              <dd>677</dd>
-            </div>
-            <div>
-              <dt>GLSL and HLSL shader files</dt>
-              <dd>63</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section className="wrap portfolio-systems" id="built" aria-labelledby="built-title">
-          <h2 id="built-title">What I’ve built</h2>
-
-          <div className="portfolio-system portfolio-system--rendering">
-            <div className="portfolio-system-copy">
-              <h3>Renderer</h3>
-              <p>
-                I render opaque geometry into a G-buffer and shade it with
-                deferred PBR. Glass gets a separate forward pass. The render
-                graph skips any effect I turn off.
-              </p>
-              <dl className="portfolio-tech">
-                <div>
-                  <dt>Bloom</dt>
-                  <dd>FFT convolution with an adjustable glare kernel.</dd>
-                </div>
-                <div>
-                  <dt>Sun shadows</dt>
-                  <dd>2K cascaded shadow maps by default.</dd>
-                </div>
-                <div>
-                  <dt>Reflections</dt>
-                  <dd>Screen-space reflections using hierarchical depth.</dd>
-                </div>
-              </dl>
-              <a href="/docs/rendering.html" className="text-link">
-                Renderer notes <Arrow />
-              </a>
-            </div>
-            <WorkCapture
-              src="/images/lux-render-features-play.webp"
-              alt="Glowing panels, colored lights, and spheres reflected in a dark floor"
-              caption="RenderFeatures in play mode. I use this scene to check emissive materials and reflections."
-            />
-          </div>
-
-          <div className="portfolio-scenes">
-            <h3>Scenes I test with</h3>
-            <div className="portfolio-scene-pair">
-              <WorkCapture
-                src="/images/lux-material-field.webp"
-                alt="Textured boxes, spheres, and cylinders spread across a field"
-                caption="Material field. I fly the camera past 6,000 meshes that share 128 materials."
-              />
-              <WorkCapture
-                src="/images/lux-many-lights.webp"
-                alt="Rows of cubes lit by pools of colored light"
-                caption="ManyLights. I cull hundreds of point lights per froxel cluster before shading."
-              />
-            </div>
-          </div>
-
-          <div className="portfolio-system">
-            <div className="portfolio-system-copy">
-              <h3>Scene and material editor</h3>
-              <p>
-                I use a docking ImGui editor to edit, simulate, and play
-                scenes. Undo restores snapshots, and prefab variants keep
-                their per-component overrides.
-              </p>
-              <p>
-                I can edit a material’s textures and emission next to a live
-                preview, then inspect the result in the scene.
-              </p>
-              <a href="/docs/editor.html" className="text-link">
-                Editor guide <Arrow />
-              </a>
-            </div>
-            <WorkCapture
-              src="/images/lux-material-editor.webp"
-              alt="The material editor showing settings beside a glowing sphere preview"
-              caption="Material editor with the emissive material RF_Emit_Cool open."
-              width={3839}
-            />
-          </div>
-
-          <div className="portfolio-system portfolio-system--simulation">
-            <div className="portfolio-system-copy">
-              <h3>Physics and scripting</h3>
-              <p>
-                I use Jolt for 3D physics and Box2D for 2D. C# scripts hot
-                reload on .NET 10 through Coral. Lux-Runtime runs exported
-                projects outside the editor.
-              </p>
-              <h3>Audio and acoustics</h3>
-              <p>
-                I use miniaudio for playback. Soundwave computes how much sound
-                passes through each material, finds paths through doorways,
-                and traces rays on the GPU to estimate room reverb.
-              </p>
-              <a href="/docs/audio.html" className="text-link">
-                Soundwave notes <Arrow />
-              </a>
-            </div>
-            <WorkCapture
-              src="/images/lux-physics-yard.webp"
-              alt="Hundreds of capsules and spheres rolling down a ramp in a LuxEngine scene"
-              caption="Physics yard. Hundreds of rigid bodies tumble down a ramp under Jolt."
+          <div className="home-editor-shot">
+            <Image
+              src="/images/lux-hero.webp"
+              alt="The LuxEngine editor playing the Benchmark scene: Sponza’s sunlit vaults in the game view, beside the scene hierarchy, content browser and renderer settings"
+              width={2560}
+              height={1392}
+              sizes="(max-width: 700px) 170vw, (max-width: 1440px) calc(100vw - 40px), 1360px"
             />
           </div>
         </section>
 
-        <section className="wrap portfolio-next" aria-labelledby="next-title">
-          <div>
-            <h2 id="next-title">Try the engine</h2>
-            <p>
-              I’ve published a few pre-release builds for Windows and Linux
-              on GitHub. You can also build LuxEngine from source.
-            </p>
-          </div>
-          <div className="button-row">
-            <a href={luxReleasesUrl} className="text-link">
-              Download a pre-release <Arrow diagonal />
-            </a>
-            <Link href="/lux#setup" className="text-link">
-              Build from source <Arrow />
-            </Link>
-            <Link href="/lux#roadmap" className="text-link">
-              See my roadmap <Arrow />
-            </Link>
+        <section aria-labelledby="abilities-title">
+          <Abilities items={abilities.map((item) => (item.image ? item : { ...item, code }))} />
+        </section>
+
+        <section className="home-start" aria-labelledby="start-title">
+          <div className="wrap">
+            <div>
+              <h2 id="start-title">Try 2026.1</h2>
+              <p>It’s a pre-release for Windows and Linux, still in development, so don’t ship a game on it yet.</p>
+              <a href={luxReleasesUrl} className="button">Download it</a>
+            </div>
+            <ul role="list">
+              <li><Link href="/docs">Docs</Link><p>Build the engine and write a first script.</p></li>
+              <li><a href={luxSourceUrl}>Source code</a><p>C++20 and Vulkan, under the Apache 2.0 license.</p></li>
+              <li><Link href="/lux/roadmap">Roadmap</Link><p>Next is {RELEASE}: download one zip, make a small game, and export it.</p></li>
+              <li><Link href="/lux">Everything it does</Link><p>The full list of features, more screenshots, and what’s missing.</p></li>
+            </ul>
           </div>
         </section>
 
-        <section className="wrap portfolio-about" id="company" aria-labelledby="about-title">
-          <h2 id="about-title">About me</h2>
-          <div className="portfolio-about-copy">
-            <p>
-              I started LuxEngine to understand how a game engine fits
-              together. The editor is where I put those systems together and
-              see what works.
-            </p>
-            <p>
-              I keep the source and docs public as I go. If you have a question
-              about something I built,{" "}
-              <a href={`mailto:${contactEmail}`}>send me an email</a>.
-            </p>
+        <section className="home-dawn" aria-labelledby="why-title">
+          <div className="wrap">
+            <h2 id="why-title">We wanted to know how a game engine works, so we’re writing one.</h2>
+            <p>LuxEngine is made by Starbounded, an independent studio in Canada.</p>
           </div>
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

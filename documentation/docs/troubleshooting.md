@@ -1,6 +1,6 @@
 # Troubleshooting
 
-These notes match the [getting started guide](getting-started.md), which follows the newest work on `feature/lucky-merge` (on its way into `dev`). Check your branch first: `master` contains the older StarEngine / StarEditor project and uses a different setup.
+These notes match the [getting started guide](getting-started.md), which follows the public `dev` branch. Check your branch first: `master` contains the older StarEngine / StarEditor project and uses a different setup.
 
 ## There is no `Lux.sln` or `Editor` project
 
@@ -52,7 +52,7 @@ The Sound isn't in a loaded Sound Bank, so it loads the first time it plays. Add
 
 ## The build asks for FMOD or Asterwave
 
-You're on a branch from before the built-in audio engine, such as `dev` before pull request 36 merges. Clone or switch to `feature/lucky-merge`, which needs neither; see [Getting started](getting-started.md).
+Your checkout is from before November 2026, when the built-in audio engine reached `dev`. Pull the latest `dev`, which needs neither; see [Getting started](getting-started.md).
 
 ## .NET host is missing, or `NETSDK1004` appears
 

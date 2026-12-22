@@ -2,7 +2,7 @@
 
 The editor is one native window drawn with Dear ImGui (the docking branch) on top of the engine's Vulkan renderer. Every panel is a small class registered with a panel manager, which remembers which panels you had open. This page covers what you'll use every day. The engine repository has the full [editor manual](https://github.com/starbounded-dev/LuxEngine/tree/dev/docs/Editor), with file and line references for each part.
 
-These are captures of a development build. The panel list below follows the newest work on [`feature/lucky-merge`](https://github.com/starbounded-dev/LuxEngine/tree/feature/lucky-merge), which is on its way into `dev`. Layouts and panel names can change between revisions.
+These are captures of a development build. The panel list below was written in November 2026 and follows the public `dev` branch. Layouts and panel names can change between revisions.
 
 ![LuxEngine editor showing the Sponza scene, hierarchy, rendering settings, properties panel, and content browser](assets/images/lux-editor-sponza.webp)
 

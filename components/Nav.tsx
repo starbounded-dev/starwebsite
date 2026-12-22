@@ -1,67 +1,45 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
-import { GitHubMark } from "./Icons";
+import { BrandMark, GitHubMark } from "./Icons";
 import { MobileNav } from "./MobileNav";
-import {
-  githubOrgUrl,
-  luxRepoUrl,
-  navigationLinks,
-  type NavigationLink,
-} from "@/lib/navigation";
+import { ThemeToggle } from "./ThemeToggle";
+import { luxSourceUrl, mainLinks } from "@/lib/navigation";
 
-export function Nav({ engine = false }: { engine?: boolean }) {
-  const sourceUrl = engine ? luxRepoUrl : githubOrgUrl;
+export function Nav({ current, tools, themed = true }: {
+  /** The href of the link for this page, if the header has one. */
+  current?: string;
+  tools?: React.ReactNode;
+  /** False on the home page, which is always night. */
+  themed?: boolean;
+}) {
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <header className="site-header">
-        <nav className="wrap site-nav" aria-label="Main navigation">
-          <div className="nav-side">
-            <Link className="brand-link" aria-label="Starbounded home" href="/">
-              <Logo />
+        <div className="wrap site-nav">
+          <div className="brand">
+            <Link className="brand-link" aria-label="Starbounded, home" href="/">
+              <BrandMark className="brand-mark" />
+              <span className="brand-word">Starbounded</span>
             </Link>
           </div>
-          <div className="desktop-nav">
-            {navigationLinks.map((link: NavigationLink) =>
-              link.document ? (
-                <a key={link.href} href={link.href}>
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={
-                    engine && link.href === "/lux" ? "page" : undefined
-                  }
-                >
-                  {link.label}
-                </Link>
-              ),
-            )}
-          </div>
-          <div className="nav-side end">
-            <ThemeToggle />
-            <a
-              className="nav-github max-[380px]:hidden"
-              href={sourceUrl}
-              aria-label={
-                engine ? "LuxEngine on GitHub" : "Starbounded on GitHub"
-              }
-            >
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {mainLinks.map((link) => (
+              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="nav-tools">
+            {tools}
+            {themed ? <ThemeToggle /> : null}
+            <a className="icon-button touch-target nav-github" href={luxSourceUrl} aria-label="LuxEngine on GitHub">
               <GitHubMark />
-              <span>GitHub</span>
             </a>
-            <MobileNav
-              links={navigationLinks}
-              sourceUrl={sourceUrl}
-              engine={engine}
-            />
+            <MobileNav links={mainLinks} sourceUrl={luxSourceUrl} current={current} />
           </div>
-        </nav>
+        </div>
       </header>
     </>
   );
