@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1>Nothing in these bounds</h1>
         <p>This page doesn’t exist, or it moved.</p>
         <div className="link-row">
-          <Link href="/" className="button">Back to Starbounded <Arrow /></Link>
+          <Link href="/" className="button">Back to LuxEngine <Arrow /></Link>
           <Link href="/docs" className="text-link">LuxEngine docs <Arrow /></Link>
         </div>
       </main>

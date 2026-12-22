@@ -20,9 +20,9 @@ const jetBrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const title = "Starbounded: an independent software studio";
+const title = "LuxEngine: an open-source 3D game engine";
 const description =
-  "Starbounded is an independent software studio in Canada. We make tools for building worlds, in public.";
+  "An open-source 3D game engine and editor for Windows and Linux, written in C++20 by Starbounded, an independent studio in Canada.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

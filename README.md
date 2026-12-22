@@ -1,6 +1,6 @@
 # Starbounded
 
-The website for Starbounded, an independent software studio, and for LuxEngine. Built with Next.js. [docs/DESIGN.md](docs/DESIGN.md) describes the visual identity.
+The LuxEngine website, made by Starbounded. Built with Next.js. [docs/DESIGN.md](docs/DESIGN.md) describes the visual identity.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The studio is at `/`, LuxEngine at `/lux`, its roadmap at `/lux/roadmap`, and the documentation at `/docs`.
+Open http://localhost:3000. LuxEngine is introduced at `/`, its features are at `/lux`, the roadmap at `/lux/roadmap`, and the documentation at `/docs`.
 
 ## Validate
 
@@ -26,11 +26,13 @@ In Windows environments where Turbopack cannot create worker processes, use `npm
 
 ## Frontend structure
 
-The pages, shared header/footer, and roadmap content remain Server Components. Client components handle tabs, the mobile navigation, clipboard actions, the screenshot dialog, and theme state.
+The pages, shared header/footer, and roadmap content remain Server Components. Client components handle the 3D opening, the sentence that changes its picture, tabs, the mobile navigation, clipboard actions, the screenshot dialog, and theme state.
 
 `components/ui/` contains shadcn-style Radix primitives, adapted to the Starbounded design rather than a preset theme. Tabs provide roving focus and arrow/Home/End keys. The dialog traps focus and restores it to the control that opened it. The mobile popover handles Escape, outside clicks, and dismissal when returning to the desktop layout.
 
 Tailwind v4 maps the light/dark color and font variables to utilities. Base styles and the identity-specific CSS use cascade layers so utility overrides work predictably. The tokens are at the top of `app/base.css`; `home.css`, `lux.css` and `panels.css` hold the page styles.
+
+The 3D opening is `lib/light-scene.ts` (three.js, loaded after the page) and `lib/ball.ts` (the movement, without a renderer so it can be tested). A device that can't keep up gets a lower resolution.
 
 `InteractionProvider` loads Motion's layout features in a separate chunk and respects the operating system's reduced-motion setting. Shared tab indicators move between selected controls. Panels, disclosures, and overlays use short CSS transitions.
 
@@ -58,10 +60,10 @@ The script uses `GITHUB_TOKEN` if it is set, otherwise `gh auth token`. The toke
 
 The LuxEngine page gallery has 15 editor screenshots, listed in `lib/screenshots.ts`. Two come from the project owner (original PNGs in docs/source-images/): `lux-render-features.webp` and `lux-material-editor.webp`. The other 13 (`lux-dist-*.webp` and the scene captures such as `lux-sponza-vaults.webp`, `lux-material-field.webp`, `lux-many-lights.webp`) were taken from the Dist (release) editor at 3840 x 2088, cropped only to remove the window border. Play-mode shots view the scene through its own camera; nothing was staged or composited.
 
-The LuxEngine page opens with public/images/lux-hero.webp (2560 x 1392), the Sponza vaults capture resized. The screenshot is shown in full, without overlaid text or cropping. The gallery and full-size viewer also show the complete captures.
+The home page and the features page show public/images/lux-hero.webp (2560 x 1392), the Sponza vaults capture resized. The screenshot is shown in full, without overlaid text or cropping. The gallery and full-size viewer also show the complete captures. The three `view-*.webp` images on the home page are the game view cropped from the ManyLights, physics yard and Sponza vaults captures.
 
-The social preview for the home page is drawn from the same night sky by `app/opengraph-image.tsx`.
+The social preview for the home page, `app/opengraph-image.png`, is a capture of the page's own opening.
 
 ## Logos
 
-The LuxEngine logo (public/luxengine-logo.png) is the existing project asset and is only used for LuxEngine. The Starbounded mark is drawn in code (`BrandMark` in components/Icons.tsx), with a standalone copy at public/starbounded-mark.svg. app/icon.png, app/apple-icon.png, and app/favicon.ico are rendered from that mark.
+The LuxEngine logo (public/luxengine-logo.png) is the existing project asset. The site doesn't use it at the moment. The Starbounded mark is drawn in code (`BrandMark` in components/Icons.tsx), with a standalone copy at public/starbounded-mark.svg. app/icon.png, app/apple-icon.png, and app/favicon.ico are rendered from that mark.

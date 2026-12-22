@@ -1,10 +1,10 @@
 /*
  * Starbounded tokens. Dark is a night sky and light is a printed star atlas:
- * ink stars on cool white paper. Star yellow is only for the mark,
- * the underline on our address, and the one main button on a page. LuxEngine pages set
- * data-product="lux", which swaps the action colours for the engine's violet.
+ * ink stars on cool white paper. Star yellow is for the mark, the main button
+ * and whatever is selected. .always-night keeps the night on a light page.
  */
-:root {
+:root,
+.always-night {
   color-scheme: dark;
   --paper: #0c1230;
   --surface-soft: #111839;
@@ -28,11 +28,10 @@
   --star-warm: #ffd9a8;
   --sky-high: #101848;
   --sky-low: #2a3a8c;
-  --sky-glow: #6f7fd6;
-  --sky-rim: #b9c6ff;
-  --sky-air: #5d74e6;
+  --sky-horizon: #5a6cc8;
   --shot-edge: rgb(255 255 255 / 0.12);
-
+}
+:root {
   --type-body: 1.0625rem;
   --type-title: 1.375rem;
   --type-headline: clamp(2rem, 3.6vw, 3rem);
@@ -66,22 +65,16 @@
   --star-warm: #a8501c;
   --sky-high: #e6ebf9;
   --sky-low: #d5def6;
-  --sky-glow: #bccbf2;
-  --sky-rim: #8fa3e0;
-  --sky-air: #b4c3f0;
+  --sky-horizon: #bccbf2;
   --shot-edge: rgb(20 26 58 / 0.16);
 }
-[data-product="lux"] {
-  --accent: #cdb4ff;
-  --accent-fill: #cdb4ff;
-  --on-accent: #24104d;
-  --tint: #37306f;
+
+/* Outside the layers, like the values they replace. Inside one they would lose. */
+@media (max-width: 1180px) {
+  :root { --gutter: 28px; --section: 104px; }
 }
-:root[data-theme="light"] [data-product="lux"] {
-  --accent: #6236b8;
-  --accent-fill: #6236b8;
-  --on-accent: #ffffff;
-  --tint: #e6ddfa;
+@media (max-width: 900px) {
+  :root { --gutter: 20px; --section: 80px; --header: 60px; --type-body: 1rem; }
 }
 
 @layer base {
@@ -141,10 +134,6 @@
   .brand-link { display: flex; align-items: center; gap: 11px; min-height: 44px; }
   .brand-mark { width: 27px; height: 27px; flex: none; }
   .brand-word { font-size: 19px; font-weight: 600; font-variation-settings: "wdth" 118; letter-spacing: -0.02em; }
-  .brand-word[data-short] { display: none; }
-  .brand-product { display: flex; align-items: center; gap: 9px; min-height: 44px; padding-left: 14px; border-left: 1px solid var(--line); font-weight: 600; }
-  /* The logo is drawn for a dark ground, so it carries one in both themes. */
-  .brand-product img { width: 32px; height: 32px; border-radius: 7px; background: #15101f; }
   .desktop-nav { display: flex; gap: 4px; }
   .desktop-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); color: var(--muted); font-size: 16px; transition: color 150ms; }
   .desktop-nav a:hover, .desktop-nav a[aria-current] { color: var(--ink); }
@@ -166,8 +155,8 @@
   .mobile-menu a svg { width: 18px; height: 18px; color: var(--muted); }
 
   .site-footer { border-top: 1px solid var(--line); font-size: 0.9375rem; }
-  .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px 88px; padding-block: 56px 64px; }
-  .footer-brand { display: flex; align-items: flex-start; gap: 16px; color: var(--muted); }
+  .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px 72px; padding-block: 56px 64px; }
+  .footer-brand { display: flex; align-self: start; align-items: center; gap: 16px; color: var(--muted); }
   .footer-brand .brand-mark { color: var(--ink); }
   .footer-inner nav { display: grid; align-content: start; }
   .footer-inner nav a { display: flex; align-items: center; min-height: 36px; color: var(--muted); }
@@ -176,11 +165,7 @@
   .lost { display: grid; align-content: center; justify-items: start; gap: 20px; min-height: 70svh; }
   .lost p { color: var(--muted); }
 
-  @media (max-width: 1180px) {
-    :root { --gutter: 28px; --section: 104px; }
-  }
   @media (max-width: 900px) {
-    :root { --gutter: 20px; --section: 80px; --header: 60px; --type-body: 1rem; }
     .lede { font-size: 1.125rem; }
     .site-nav { grid-template-columns: 1fr auto; gap: 12px; }
     .desktop-nav { display: none; }

@@ -1,135 +1,116 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { Abilities, type Ability } from "@/components/Abilities";
 import { Footer } from "@/components/Footer";
-import { Arrow } from "@/components/Icons";
+import { LightScene } from "@/components/LightScene";
 import { Nav } from "@/components/Nav";
 import { NightSky } from "@/components/NightSky";
-import { contactEmail, githubOrgUrl, launcherRepoUrl, siteRepoUrl } from "@/lib/navigation";
+import { highlight } from "@/lib/highlight";
+import { luxReleasesUrl, luxSourceUrl } from "@/lib/navigation";
+import { RELEASE } from "@/lib/roadmap";
 
-// Only projects whose repositories are public belong here.
-const projects = [
-  {
-    key: "lux",
-    name: "LuxEngine",
-    what: "A 3D game engine and editor for Windows and Linux, written in C++20. You can download a pre-release or build it from source.",
-    status: "In development",
-    license: "Apache-2.0",
-    links: [
-      { label: "Explore LuxEngine", href: "/lux" },
-      { label: "Read the docs", href: "/docs" },
-    ],
-  },
-  {
-    key: "launcher",
-    name: "Starbounded Launcher",
-    what: "A desktop launcher for modded Minecraft servers. It sorts out Java, Forge and the mods for you. We forked it from Helios Launcher.",
-    status: "Last release, May 2025",
-    license: "MIT",
-    links: [{ label: "See it on GitHub", href: launcherRepoUrl }],
-  },
-  {
-    key: "site",
-    name: "starbounded.com",
-    what: "This site. The night sky, the live roadmap and the docs reader are all in the repository.",
-    status: "Updated often",
-    license: "GPL-2.0",
-    links: [{ label: "See it on GitHub", href: siteRepoUrl }],
-  },
-] as const;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const history = [
-  { date: "January 2023", text: "We start sharing work as Starbounded." },
-  { date: "July 2024", text: "Work begins on the Minecraft launcher." },
-  { date: "January 2025", text: "Work begins on the engine that becomes LuxEngine." },
-  { date: "February 2026", text: "The starbounded.com repository opens." },
-  { date: "November 2026", text: "LuxEngine 2026.1 pre-releases go up for Windows and Linux." },
-  { date: "Next", text: "LuxEngine 2027.1, the release meant for people who have never opened it.", href: "/lux/roadmap" },
+const script = `public class Mover : Entity
+{
+    public float Speed = 3.0f;
+
+    void OnUpdate(float ts)
+    {
+        if (Input.IsKeyDown(KeyCode.W))
+            Translation = Translation
+                + new Vector3(0, 0, -Speed * ts);
+    }
+}`;
+
+// Claims come from the LuxEngine README on dev. See .claude/skills/website-copy.
+const abilities: Ability[] = [
+  {
+    phrase: "draws hundreds of lights",
+    caption: "ManyLights, a test scene full of small point lights. Turn an effect off and you don’t pay for it.",
+    docs: { label: "Rendering docs", href: "/docs/rendering" },
+    image: { src: "/images/view-many-lights.webp", alt: "Rows of dark cubes lit by pools of colored light" },
+  },
+  {
+    phrase: "throws things around",
+    caption: "The physics yard, where hundreds of rigid bodies tumble off a ramp.",
+    docs: { label: "Physics docs", href: "/docs/scenes-and-physics" },
+    image: { src: "/images/view-physics-yard.webp", alt: "Hundreds of capsules and spheres scattered below a ramp" },
+  },
+  {
+    phrase: "carries sound through rooms",
+    caption: "It works out how a sound reaches you from the shape of the room and what it’s made of.",
+    docs: { label: "Audio docs", href: "/docs/audio" },
+    image: { src: "/images/view-sponza-vaults.webp", alt: "Sunlit stone vaults and hanging banners in Sponza" },
+  },
+  {
+    phrase: "runs your C#",
+    caption: "Scripts hot reload while the editor runs, and their public fields show up in the inspector.",
+    docs: { label: "Scripting docs", href: "/docs/scripting" },
+  },
 ];
 
-function ProjectLink({ href, label }: { href: string; label: string }) {
-  return href.startsWith("/") ? (
-    <Link href={href} className="text-link">{label} <Arrow /></Link>
-  ) : (
-    <a href={href} className="text-link">{label} <Arrow diagonal /></a>
-  );
-}
-
-export default function Home() {
+export default async function Home() {
+  const code = await highlight(script, "csharp");
   return (
-    <>
-      <Nav />
+    <div className="always-night home">
+      <Nav themed={false} />
       <main id="main-content">
-        <NightSky>
-          <section className="wrap hero" aria-labelledby="home-title">
-            <div className="hero-copy">
-              <h1 id="home-title" data-quiet>We make tools for building worlds.</h1>
-              <p className="lede" data-quiet>
-                Starbounded is an independent software studio in Canada. We
-                build in the open, one project at a time.
-              </p>
-            </div>
-          </section>
+        <NightSky className="hero">
+          <LightScene />
+          <h1>LuxEngine</h1>
+          <div className="wrap hero-copy">
+            <p data-quiet>An open-source 3D game engine and editor for Windows and Linux.</p>
+            <a href={luxReleasesUrl} className="button">Download a pre-release</a>
+          </div>
+          <p className="hero-hint" aria-hidden="true">Move the light</p>
         </NightSky>
 
-        <section className="wrap work" id="work" aria-labelledby="work-title">
-          <h2 id="work-title">What we’re making</h2>
-          <ul className="projects" role="list">
-            {projects.map((project) => (
-              <li key={project.key} id={project.key}>
-                <div className="project-copy">
-                  <h3>{project.name}</h3>
-                  <p>{project.what}</p>
-                  <div className="link-row">
-                    {project.links.map((link) => <ProjectLink key={link.href} {...link} />)}
-                  </div>
-                </div>
-                <dl className="project-facts">
-                  <div><dt>Status</dt><dd>{project.status}</dd></div>
-                  <div><dt>License</dt><dd>{project.license}</dd></div>
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="studio" id="studio" aria-labelledby="studio-title">
-          <div className="wrap studio-inner">
-            <div className="studio-copy">
-              <h2 id="studio-title">A small studio that shows its work</h2>
-              <p>
-                We learn how things work by making them ourselves. That is how
-                a renderer, a sound engine and an editor ended up in the same
-                repository.
-              </p>
-              <p>
-                The source, the roadmap and the docs are public while we build,
-                not after. When something is half finished or missing, the page
-                about it says so.
-              </p>
-              <a href={githubOrgUrl} className="text-link">
-                Browse our repositories <Arrow diagonal />
-              </a>
-            </div>
-            <ol className="history" role="list">
-              {history.map((entry) => (
-                <li key={entry.date}>
-                  <span>{entry.date}</span>
-                  <p>
-                    {entry.text}{" "}
-                    {entry.href ? <Link href={entry.href}>See the roadmap</Link> : null}
-                  </p>
-                </li>
-              ))}
-            </ol>
+        <section className="wrap home-editor" aria-labelledby="editor-title">
+          <div className="home-editor-copy">
+            <h2 id="editor-title">The editor</h2>
+            <p>Build the scene, write the scripts and press play in one window. This is it running the Benchmark scene.</p>
+          </div>
+          <div className="home-editor-shot">
+            <Image
+              src="/images/lux-hero.webp"
+              alt="The LuxEngine editor playing the Benchmark scene: Sponza’s sunlit vaults in the game view, beside the scene hierarchy, content browser and renderer settings"
+              width={2560}
+              height={1392}
+              sizes="(max-width: 700px) 170vw, (max-width: 1440px) calc(100vw - 40px), 1360px"
+            />
           </div>
         </section>
 
-        <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Say hello</h2>
-          <p>Questions about something we made, or something you’re making with it, are welcome.</p>
-          <a className="contact-mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <section aria-labelledby="abilities-title">
+          <Abilities items={abilities.map((item) => (item.image ? item : { ...item, code }))} />
+        </section>
+
+        <section className="home-start" aria-labelledby="start-title">
+          <div className="wrap">
+            <div>
+              <h2 id="start-title">Try 2026.1</h2>
+              <p>It’s a pre-release for Windows and Linux, still in development, so don’t ship a game on it yet.</p>
+              <a href={luxReleasesUrl} className="button">Download it</a>
+            </div>
+            <ul role="list">
+              <li><Link href="/docs">Docs</Link><p>Build the engine and write a first script.</p></li>
+              <li><a href={luxSourceUrl}>Source code</a><p>C++20 and Vulkan, under the Apache 2.0 license.</p></li>
+              <li><Link href="/lux/roadmap">Roadmap</Link><p>Next is {RELEASE}: download one zip, make a small game, and export it.</p></li>
+              <li><Link href="/lux">Everything it does</Link><p>The full list of features, more screenshots, and what’s missing.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="home-dawn" aria-labelledby="why-title">
+          <div className="wrap">
+            <h2 id="why-title">We wanted to know how a game engine works, so we’re writing one.</h2>
+            <p>LuxEngine is made by Starbounded, an independent studio in Canada.</p>
+          </div>
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

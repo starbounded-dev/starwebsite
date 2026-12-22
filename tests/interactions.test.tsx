@@ -10,6 +10,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Abilities } from "../components/Abilities";
 import { SetupGuide } from "../components/SetupGuide";
 import { ScenePreview } from "../components/ScenePreview";
 import { Roadmap } from "../components/Roadmap";
@@ -17,7 +18,7 @@ import * as roadmap from "../lib/roadmap";
 import { MobileNav } from "../components/MobileNav";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { InteractionProvider } from "../components/InteractionProvider";
-import { studioLinks } from "../lib/navigation";
+import { mainLinks } from "../lib/navigation";
 import { setTestWidth } from "./setup";
 
 afterEach(() => {
@@ -178,6 +179,25 @@ test("gallery keys follow orientation; the viewer traps focus, browses, closes, 
   assert.equal(document.activeElement, opener);
 });
 
+test("the sentence about the engine changes its picture by click and by keyboard", async () => {
+  const user = userEvent.setup();
+  const items = ["draws", "moves", "plays"].map((phrase) => ({
+    phrase, caption: `It ${phrase}.`, docs: { label: `${phrase} docs`, href: `/docs/${phrase}` }, code: `<pre>${phrase}</pre>`,
+  }));
+  render(<Abilities items={items} />);
+  assert.equal(screen.getByRole("heading").textContent, "LuxEngine draws, moves and plays.");
+  const shown = () => document.querySelector(".ability-frame > [data-on]")?.textContent;
+  assert.equal(shown(), "draws");
+  await user.click(screen.getByRole("button", { name: "moves" }));
+  assert.equal(shown(), "moves");
+  assert.ok(screen.getByRole("link", { name: "moves docs" }));
+  const last = screen.getByRole("button", { name: "plays" });
+  last.focus();
+  await user.keyboard("{Enter}");
+  assert.equal(shown(), "plays");
+  assert.equal(last.getAttribute("aria-pressed"), "true");
+});
+
 test("roadmap board renders the synced project board with links and counts", () => {
   render(<Roadmap />);
   const board = screen.getByRole("region", { name: "LuxEngine project board" });
@@ -243,8 +263,8 @@ test("mobile navigation dismisses with Escape, outside click, and desktop breakp
   act(() => setTestWidth(360));
   render(
     <MobileNav
-      links={studioLinks}
-      sourceUrl="https://github.com/starbounded-dev"
+      links={mainLinks}
+      sourceUrl="https://github.com/starbounded-dev/LuxEngine"
       current="/lux"
     />,
   );
@@ -252,7 +272,7 @@ test("mobile navigation dismisses with Escape, outside click, and desktop breakp
   await user.click(trigger);
   assert.ok(screen.getByRole("navigation", { name: "Mobile navigation" }));
   await waitFor(() =>
-    assert.equal(document.activeElement?.textContent, "Work"),
+    assert.equal(document.activeElement?.textContent, "Features"),
   );
   await user.keyboard("{Escape}");
   await waitFor(() =>

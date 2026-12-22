@@ -40,8 +40,8 @@ export default async function DocsPage({ params }: Props) {
   const rest = doc.html.slice(split);
 
   return (
-    <div data-product="lux">
-      <Nav section="lux" current="/docs" tools={<DocsSearch />} />
+    <>
+      <Nav current="/docs" tools={<DocsSearch />} />
       <div className="wrap docs">
         <DocsMenu current={slug} />
         <main id="main-content" className="docs-main">
@@ -76,6 +76,6 @@ export default async function DocsPage({ params }: Props) {
         <DocsToc key={slug} headings={doc.headings} />
       </div>
       <Footer />
-    </div>
+    </>
   );
 }

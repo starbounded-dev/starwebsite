@@ -75,7 +75,7 @@ export function DocsSearch() {
         <kbd aria-hidden="true">/</kbd>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="search-dialog top-[min(14svh,120px)]" data-product="lux">
+        <DialogContent className="search-dialog top-[min(14svh,120px)]">
           <DialogTitle className="sr-only">Search the LuxEngine docs</DialogTitle>
           <DialogDescription className="sr-only">Type to search. Use the up and down arrows to pick a result and Enter to open it.</DialogDescription>
           <input

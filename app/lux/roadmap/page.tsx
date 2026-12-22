@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Arrow } from "@/components/Icons";
 import { Nav } from "@/components/Nav";
+import { NightSky } from "@/components/NightSky";
 import { Roadmap } from "@/components/Roadmap";
 import { loadRoadmap } from "@/lib/github-roadmap";
 import { luxMetadata } from "@/lib/metadata";
@@ -19,13 +20,14 @@ export default async function RoadmapPage() {
   const { data: roadmap, source } = await loadRoadmap();
   const { board, releaseCounts, syncedAt } = roadmap;
   return (
-    <div data-product="lux">
-      <Nav section="lux" current="/lux/roadmap" />
-      <main id="main-content" className="wrap roadmap-page">
-        <div className="lux-head">
-          <h1>The road to {RELEASE}</h1>
+    <>
+      <Nav current="/lux/roadmap" />
+      <main id="main-content">
+        <NightSky className="band">
+        <div className="wrap lux-head">
+          <h1 data-quiet>The road to {RELEASE}</h1>
           <div>
-            <p>
+            <p data-quiet>
               Someone new to LuxEngine should be able to download one zip,
               install the .NET SDK, and make and export a small 3D or 2D game
               on Windows or Linux. That means an animated character in a lit
@@ -37,6 +39,8 @@ export default async function RoadmapPage() {
             </a>
           </div>
         </div>
+        </NightSky>
+        <div className="wrap roadmap-page">
         <p className="board-sync">
           {releaseCounts.issues} issues in the {RELEASE} milestone:{" "}
           {releaseCounts.mustHaves} must-haves, {releaseCounts.wanted} wanted,{" "}
@@ -52,8 +56,9 @@ export default async function RoadmapPage() {
           </p>
         ) : null}
         <Roadmap data={roadmap} />
+        </div>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

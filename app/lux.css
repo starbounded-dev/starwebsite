@@ -2,10 +2,12 @@
 @layer components {
   .shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); outline: 1px solid var(--shot-edge); outline-offset: -1px; }
   .shot figcaption { margin-top: 12px; color: var(--muted); font-size: 0.9375rem; }
-  .lux-hero { padding-block: clamp(32px, 7vh, 80px) calc(var(--section) / 2); }
+  /* A strip of the home page's sky, fading into the page. */
+  .band { margin-top: calc(-1 * var(--header)); padding-block: calc(var(--header) + clamp(32px, 7vh, 80px)) clamp(48px, 6vw, 88px); background: linear-gradient(var(--paper), var(--sky-high) 45%, var(--paper)); }
+  .lux-hero { padding-bottom: calc(var(--section) / 2); }
   .lux-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 28px 72px; }
   .lux-intro .link-row { margin-top: 24px; }
-  .lux-capture { margin-top: 56px; }
+  .lux-capture { margin-top: 0; }
   .lux-section { padding-block: calc(var(--section) / 2); }
   .lux-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 16px 72px; margin-bottom: 40px; }
   .lux-head p, .lux-split > div > p, .lux-next p { max-width: 36em; color: var(--muted); }
@@ -31,8 +33,9 @@
   .requirements { margin: 12px 0 18px; padding-left: 1.2em; list-style: disc; line-height: 1.85; }
   .lux-bug { padding-block: 24px 96px; color: var(--muted); }
   .lux-bug a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-  .roadmap-page { padding-block: clamp(32px, 7vh, 80px) 112px; }
-  .roadmap-page .lux-head { margin-bottom: 28px; }
+  .band .lux-head { margin-bottom: 0; }
+  .band :is(.lede, .lux-head p) { color: var(--ink); }
+  .roadmap-page { padding-bottom: 112px; }
   .board-sync { margin-bottom: 24px; color: var(--muted); font-size: 0.9375rem; }
   .board-unavailable { color: var(--ink); }
   .board-unavailable a { text-decoration: underline; text-underline-offset: 4px; }
@@ -123,7 +126,6 @@
   }
   @media (max-width: 900px) {
     .lux-intro, .lux-head, .lux-split, .lux-split[data-flip], .lux-next, .setup { grid-template-columns: minmax(0, 1fr); }
-    .lux-capture { margin-top: 36px; }
     .docs { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; }
     .docs-side { display: none; }
     .docs-drop { display: block; border: 1px solid var(--line-strong); border-radius: var(--radius-control); }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "./Icons";
-import { contactEmail, githubOrgUrl, luxReleasesUrl, luxRepoUrl } from "@/lib/navigation";
+import { contactEmail, luxReleasesUrl, luxRepoUrl, luxSourceUrl } from "@/lib/navigation";
 
 export function Footer() {
   return (
@@ -8,23 +8,18 @@ export function Footer() {
       <div className="wrap footer-inner">
         <div className="footer-brand">
           <BrandMark className="brand-mark" />
-          <p>
-            Starbounded, an independent software studio in Canada.
-            <br />© {new Date().getFullYear()} Starbounded
-          </p>
+          <p>© {new Date().getFullYear()} Starbounded, Canada</p>
         </div>
-        <nav aria-label="Studio links">
-          <Link href="/#work">Work</Link>
-          <Link href="/#studio">Studio</Link>
-          <a href={githubOrgUrl}>GitHub</a>
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-        </nav>
-        <nav aria-label="LuxEngine links">
-          <Link href="/lux">LuxEngine</Link>
+        <nav aria-label="Site links">
+          <Link href="/lux">Features</Link>
           <Link href="/docs">Docs</Link>
           <Link href="/lux/roadmap">Roadmap</Link>
+        </nav>
+        <nav aria-label="Project links">
           <a href={luxReleasesUrl}>Downloads</a>
+          <a href={luxSourceUrl}>GitHub</a>
           <a href={`${luxRepoUrl}/issues`}>Report a bug</a>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </nav>
       </div>
     </footer>

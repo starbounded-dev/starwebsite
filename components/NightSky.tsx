@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { makeSky, type Star } from "@/lib/stars";
 
 type Sky = { width: number; height: number; dust: Star[]; bright: Star[]; still: HTMLCanvasElement };
 
 /**
- * The home page's opening scene: a quiet, twinkling sky over the curve of a
- * world. Elements marked data-quiet keep the stars behind them clear, so their
+ * A quiet, twinkling night sky behind its children. Elements marked data-quiet keep the stars behind them clear, so their
  * text stays readable.
  */
-export function NightSky({ children }: { children: ReactNode }) {
+export function NightSky({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -36,7 +36,7 @@ export function NightSky({ children }: { children: ReactNode }) {
     };
 
     function build() {
-      const { width, height, left, top } = host!.getBoundingClientRect();
+      const { width, height, left, top } = view!.getBoundingClientRect();
       if (!width || !height) return;
       const css = getComputedStyle(host!);
       colors = { cool: css.getPropertyValue("--star"), warm: css.getPropertyValue("--star-warm") };
@@ -88,7 +88,7 @@ export function NightSky({ children }: { children: ReactNode }) {
     }
 
     const resize = new ResizeObserver(build);
-    resize.observe(host);
+    resize.observe(view);
     const watch = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       wake();
@@ -113,9 +113,8 @@ export function NightSky({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="night" ref={root}>
-      <canvas ref={canvas} aria-hidden="true" />
-      <div className="night-world" aria-hidden="true" />
+    <div className={cn("night", className)} ref={root}>
+      <canvas className="night-stars" ref={canvas} aria-hidden="true" />
       {children}
     </div>
   );

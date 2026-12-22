@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Arrow } from "@/components/Icons";
 import { Nav } from "@/components/Nav";
+import { NightSky } from "@/components/NightSky";
 import { ScenePreview } from "@/components/ScenePreview";
 import { SetupGuide } from "@/components/SetupGuide";
 import { highlight } from "@/lib/highlight";
@@ -17,7 +18,7 @@ export const revalidate = 300;
 const description =
   "An open-source 3D game engine and editor for Windows and Linux, written in C++20. It renders with Vulkan today, and DirectX 12 is planned.";
 
-export const metadata: Metadata = luxMetadata("LuxEngine", description, "/lux");
+export const metadata: Metadata = luxMetadata("LuxEngine features", description, "/lux");
 
 type Fact = { term: string; detail: string };
 
@@ -101,14 +102,15 @@ export default async function LuxPage() {
   const mustHaves = [...roadmap.columns.inProgress.filter((c) => /^M\d/.test(c.tag ?? "")), ...roadmap.columns.mustTodo];
 
   return (
-    <div data-product="lux">
-      <Nav section="lux" current="/lux" />
+    <>
+      <Nav current="/lux" />
       <main id="main-content">
         <section className="lux-hero" aria-labelledby="lux-title">
+          <NightSky className="band">
           <div className="wrap lux-intro">
-            <h1 id="lux-title">A game engine you can read.</h1>
+            <h1 id="lux-title" data-quiet>A game engine you can read.</h1>
             <div>
-              <p className="lede">
+              <p className="lede" data-quiet>
                 LuxEngine is our open-source 3D engine and editor for Windows
                 and Linux, written in C++20. It renders with Vulkan today, and
                 DirectX 12 is planned.
@@ -120,6 +122,7 @@ export default async function LuxPage() {
               </div>
             </div>
           </div>
+          </NightSky>
           <figure className="wrap lux-capture shot">
             <Image
               src="/images/lux-hero.webp"
@@ -259,6 +262,6 @@ export default async function LuxPage() {
         </p>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
